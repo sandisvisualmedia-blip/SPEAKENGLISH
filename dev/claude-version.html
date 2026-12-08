@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runā angliski</title>
+<meta name="claude:search" content="A game-like English course for Latvian speakers. Follow a winding learning path of units and lessons, earn XP, keep a daily streak, manage hearts, collect amber, unlock chests and achievements, and practise with multiple-choice, listening, sentence-building, matching, typing and speaking exercises. A friendly yellow-and-black bird mascot cheers you on, and an AI teacher answers questions in Latvian. Similar in spirit to language-learning apps with chunky colourful buttons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, encouraging, patient — a game for a 50+ beginner; big text, never tiny.
+   IDEA: a winding trail through Latvian-coloured units, each lesson a chunky coin you press.
+   PICTURE: the trail of round 3D nodes, the bird mascot Zīlīte, confetti on wins.
+   COLOUR/TYPE: carmine lead, amber (dzintars) reward accent, green/red only for right/wrong; Nunito 800–900.
+   LAYOUT: one 620px column app shell, sticky stat bar, bottom tab bar, full-screen lesson overlay. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121318);--ink:light-dark(#1d1d22,#f2f0ec);--soft:light-dark(#686872,#aaa7a2);--line:light-dark(#e6e2dd,#30313a);--card:light-dark(#faf7f4,#1c1d24);--red:#b8323c;--redd:#86202a;--amber:#f2a81d;--amberd:#b97a06;--ok:#2f9e57;--okd:#1e7340;--okbg:light-dark(#dcf5e4,#14321f);--bad:#d64545;--badd:#a12a2a;--badbg:light-dark(#fde3e3,#3a1a1b);--blue:#2f7de1;--blued:#1c5bb0;--lock:light-dark(#e4e0db,#34353d);--lockd:light-dark(#c8c3bd,#23242a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 18px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+body.inlesson{overflow:hidden}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.12;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+[hidden]{display:none!important}
+.ico{width:1.2em;height:1.2em;flex:none;vertical-align:-.22em}
+.b3{border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;background:var(--bg);min-height:54px;padding:8px 20px;font-weight:800;transition:transform .08s}
+.b3:active{transform:translateY(3px);border-bottom-width:2px;margin-bottom:3px}
+.b3.pri{background:var(--red);border-color:var(--redd);color:#fff}
+.b3.gold{background:var(--amber);border-color:var(--amberd);color:#2b1d00}
+.b3.okb{background:var(--ok);border-color:var(--okd);color:#fff}
+.b3.badb{background:var(--bad);border-color:var(--badd);color:#fff}
+.b3.blue{background:var(--blue);border-color:var(--blued);color:#fff}
+.b3:disabled{background:var(--lock);border-color:var(--lockd);color:var(--soft);cursor:default;transform:none}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes popin{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes slideup{from{transform:translateY(100%)}to{transform:none}}
+@keyframes jump{0%,100%{transform:translateY(0)}30%{transform:translateY(-16px) rotate(-6deg)}60%{transform:translateY(0) scale(1.06,.94)}}
+@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+@keyframes idle{50%{transform:translateY(-3px)}}
+@keyframes rise{0%{transform:translate(-50%,10px) scale(.7);opacity:0}15%{transform:translate(-50%,0) scale(1.1);opacity:1}30%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{transform:translate(-50%,-16px);opacity:0}}
+@keyframes heartbreak{0%{transform:scale(1)}30%{transform:scale(1.6)}60%{transform:scale(.6) rotate(-18deg)}100%{transform:scale(1)}}
+@keyframes shine{from{left:-40%}to{left:120%}}
+@keyframes flicker{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.15) rotate(-6deg)}}
+@media(hover:hover){.b3:hover:not(:disabled){filter:brightness(1.05);transform:translateY(-1px)}.b3:active:not(:disabled){transform:translateY(3px)}}
+.popa{animation:pop .3s ease-out}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.topin{max-width:620px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:10px 16px}
+.brand{font-weight:900;font-size:20px;color:var(--red);margin-right:auto;white-space:nowrap}
+.stat{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:12px;background:none;border:0;font-weight:900;font-size:18px;white-space:nowrap}
+.stat:hover{background:var(--card)}
+.stat.flame{color:#f0791a}.stat.popa{animation:pop .4s}.stat.flame.off{color:var(--soft)}.stat.am{color:var(--amberd)}.stat.hr{color:var(--bad)}
+@media(max-width:380px){.brand{font-size:0}.brand::after{content:"RA";font-size:20px}}
+</style>
+<header class="top"><div class="topin">
+  <span class="brand">Runā angliski</span>
+  <button class="stat flame" id="sStreak" data-act="streakinfo" aria-label="Dienu sērija"></button>
+  <button class="stat am" id="sAmber" data-tab="shop" aria-label="Dzintari"></button>
+  <button class="stat hr" id="sHearts" data-act="heartinfo" aria-label="Sirsniņas"></button>
+</div></header>
+
+<style>
+.view{max-width:620px;margin:0 auto;padding:18px 16px 30px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px}
+.goal{display:flex;gap:14px;align-items:center}
+.goal .gt{flex:1}
+.goal h3{font-size:19px}.goal small{color:var(--soft);font-size:15px}
+.meter{height:16px;border-radius:99px;background:var(--lock);overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--amber);transition:width .5s}
+.practice{display:flex;align-items:center;gap:12px;margin-top:12px;width:100%;text-align:left}
+.practice .gt{flex:1}
+.unit{margin-top:26px}
+.uhead{background:var(--uc);color:#fff;border-radius:20px;padding:18px 20px;display:flex;gap:12px;align-items:center;border-bottom:5px solid color-mix(in srgb,var(--uc) 70%,#000)}
+.uhead>div{flex:1}.uno{font-size:15px;opacity:.9}.uhead h2{font-size:26px;font-weight:900}.uhead p{font-size:16px;opacity:.95}
+.ughost{background:transparent;border-color:rgba(255,255,255,.5);color:#fff;min-height:46px;padding:4px 14px;font-size:16px}
+.path{display:flex;flex-direction:column;align-items:center;gap:30px;padding:48px 0 6px}
+.nwrap{position:relative;transform:translateX(var(--x));display:flex;flex-direction:column;align-items:center;animation:popin .4s both}
+.node{width:78px;height:72px;border-radius:50%;border:0;background:var(--uc);box-shadow:0 7px 0 color-mix(in srgb,var(--uc) 65%,#000);display:grid;place-items:center;color:#fff;transition:transform .1s}
+.node:active{transform:translateY(5px);box-shadow:0 2px 0 color-mix(in srgb,var(--uc) 65%,#000)}
+.node svg{width:36px;height:36px}
+.node.lock{background:var(--lock);box-shadow:0 7px 0 var(--lockd);color:var(--soft)}
+.node.done{background:var(--amber);box-shadow:0 7px 0 var(--amberd);color:#5a3a00}
+.node.cur{animation:bob 1.6s ease-in-out infinite;outline:5px solid color-mix(in srgb,var(--uc) 30%,transparent);outline-offset:6px}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.nlabel{font-size:15px;color:var(--soft);margin-top:12px;text-align:center;max-width:140px;line-height:1.2}
+.startbub{position:absolute;top:-44px;background:var(--bg);border:2px solid var(--line);color:var(--uc);font-weight:900;padding:4px 14px;border-radius:12px;font-size:16px;white-space:nowrap;animation:bob 1.6s ease-in-out infinite}
+.chest{width:86px;height:76px;border-radius:20px}
+.mascotside{display:flex;justify-content:center;margin-top:6px}
+</style>
+<main class="view" id="view"></main>
+
+<style>
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--bg);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.navin{max-width:620px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 10px;font-size:13px;color:var(--soft);min-height:64px;border-radius:14px}
+.nav button svg{width:28px;height:28px}
+.nav button.on{color:var(--red);background:color-mix(in srgb,var(--red) 9%,transparent)}
+</style>
+<nav class="nav"><div class="navin" id="nav"></div></nav>
+
+<style>
+.lesson{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column}
+.lhead{position:relative;max-width:680px;width:100%;margin:0 auto;display:flex;align-items:center;gap:14px;padding:16px}
+.x{background:none;border:0;font-size:34px;line-height:1;color:var(--soft);width:44px;height:44px}
+.pbar{flex:1;height:18px;border-radius:99px;background:var(--lock);overflow:hidden}
+.pbar i{position:relative;overflow:hidden;display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .45s cubic-bezier(.3,1.4,.6,1),background .3s;box-shadow:inset 0 -5px 0 rgba(0,0,0,.12)}
+.pbar i::after{content:"";position:absolute;top:3px;height:5px;width:30%;left:-40%;border-radius:9px;background:rgba(255,255,255,.55);animation:shine 2.4s ease-in-out infinite}
+.pbar.fire i{background:linear-gradient(90deg,#f2a81d,#f0791a)}
+.cb{display:inline-flex;align-items:center;gap:2px;color:#f0791a;font-weight:900;font-size:20px;white-space:nowrap}
+.cb svg{animation:flicker .8s ease-in-out infinite}
+.cb.big{font-size:23px}
+.cb.bump{animation:pop .35s}
+.lh.hb svg{animation:heartbreak .5s}
+.streakmsg{position:absolute;left:50%;top:calc(46px + env(safe-area-inset-top));transform:translateX(-50%);background:#f0791a;color:#fff;font-weight:900;font-size:16px;padding:4px 14px;border-radius:99px;white-space:nowrap;pointer-events:none;animation:rise 1.6s ease-out both;box-shadow:0 4px 0 #b4560d}
+.lh{color:var(--bad);font-weight:900;font-size:20px;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.lbody{flex:1;overflow-y:auto;max-width:680px;width:100%;margin:0 auto;padding:6px 18px 24px}
+.lbody.locked .opt,.lbody.locked .tile,.lbody.locked input{pointer-events:none}
+.ins{font-size:clamp(24px,4.6vw,30px);font-weight:900;margin:6px 0 18px}
+.combo{color:var(--amberd);font-size:16px;font-weight:900;margin-bottom:4px}
+.say{display:flex;align-items:flex-end;gap:10px;margin-bottom:22px}
+.bubble{position:relative;border:2px solid var(--line);border-radius:18px;padding:14px 18px;font-size:22px;font-weight:800}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;font-size:20px;min-height:62px}
+.opt .k{width:30px;height:30px;border:2px solid var(--line);border-radius:9px;display:grid;place-items:center;font-size:15px;color:var(--soft);flex:none}
+.opt.sel{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--bg));color:var(--blued);animation:pop .25s}
+.opt.right{border-color:var(--ok)!important;background:var(--okbg)!important;color:var(--okd)!important;animation:pop .35s}
+.opt.right .k{border-color:var(--ok);color:var(--ok)}
+.opt.wrong{border-color:var(--bad)!important;background:var(--badbg)!important;color:var(--badd)!important;animation:shake .35s}
+.opts .opt{animation:popin .3s both}.opts .opt:nth-child(2){animation-delay:.05s}.opts .opt:nth-child(3){animation-delay:.1s}.opts .opt:nth-child(4){animation-delay:.15s}
+.say svg{animation:idle 2.4s ease-in-out infinite}
+.bigspk{display:flex;gap:14px;justify-content:center;margin:8px 0 26px}
+.spk{width:110px;height:110px;border-radius:24px;display:grid;place-items:center}
+.spk svg{width:52px;height:52px}
+.spk.sm{width:76px;height:76px}.spk.sm svg{width:34px;height:34px}
+.ansline{min-height:76px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;padding:8px 0 12px;margin-bottom:22px}
+.bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tile{font-size:20px;min-height:52px;padding:6px 16px}
+.bank .tile{animation:popin .3s both}
+.tile.new{animation:popin .22s ease-out}
+.ansline.right .tile{border-color:var(--ok);color:var(--okd);background:var(--okbg)}
+.ansline.wrong{animation:shake .35s}
+.tile.used{visibility:hidden}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.match .col{display:grid;gap:12px}
+.match .opt{justify-content:center;text-align:center;font-size:18px;min-height:64px;padding:6px 10px}
+.match .opt.gone{opacity:.35;pointer-events:none;border-color:var(--ok)}
+.match .opt.wr{border-color:var(--bad);background:var(--badbg);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tin{width:100%;font:inherit;font-size:22px;padding:16px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:120px;resize:none}
+.intro{text-align:center;padding-top:10px}
+.intro .tag{display:inline-block;background:var(--amber);color:#2b1d00;border-radius:10px;padding:2px 12px;font-size:15px;margin-bottom:14px}
+.intro .en{font-size:clamp(36px,8vw,52px);font-weight:900;line-height:1.1;margin:14px 0 8px}
+.intro .lv{font-size:22px;color:var(--soft)}
+.pron{font-size:20px;margin-top:8px}.pron b{color:var(--red)}
+.mic{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;margin:10px auto 14px}
+.mic svg{width:54px;height:54px}
+.mic.on{animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px color-mix(in srgb,var(--blue) 25%,transparent)}}
+.heard{text-align:center;color:var(--soft);font-size:18px;min-height:1.6em}
+.skip{display:block;margin:8px auto 0;background:none;border:0;color:var(--blue);font-weight:800;min-height:44px}
+.lfoot{border-top:2px solid var(--line);transition:background .2s}
+.lfoot.ok{background:var(--okbg);border-color:transparent;animation:slideup .25s ease-out}.lfoot.bad{background:var(--badbg);border-color:transparent;animation:slideup .25s ease-out}
+.fbm{display:inline-block;flex:none}.fbm.jump{animation:jump .7s ease-out}.fbm.wob{animation:wobble .5s ease-in-out}
+.fin{max-width:680px;margin:0 auto;padding:16px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#fbk{flex:1 1 280px}
+#fbk h3{font-size:24px;font-weight:900;display:flex;align-items:center;gap:8px}
+.lfoot.ok #fbk h3{color:var(--okd)}.lfoot.bad #fbk h3{color:var(--badd)}
+#fbk p{font-size:18px;margin-top:2px}
+.cta{flex:1 1 200px;font-size:19px;min-height:58px}
+.fspk{background:none;border:0;color:inherit;padding:2px 6px}
+.done{text-align:center;padding-top:20px}
+.done>svg:first-child,.done .dm{animation:jump 1s ease-out .2s 2}
+.tc{animation:popin .4s both}.tc:nth-child(2){animation-delay:.12s}.tc:nth-child(3){animation-delay:.24s}
+.bonus{display:inline-flex;gap:6px;align-items:center;margin-top:12px;background:color-mix(in srgb,#f0791a 14%,var(--bg));color:#c2560c;border-radius:12px;padding:6px 14px;animation:popin .4s .5s both}
+.done h2{font-size:clamp(30px,6vw,40px);font-weight:900;color:var(--amberd);margin:10px 0 18px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tc{border:2px solid var(--c);border-radius:16px;overflow:hidden}
+.tc .h{background:var(--c);color:#fff;font-size:14px;padding:4px}
+.tc .v{font-size:24px;font-weight:900;padding:10px 4px;color:var(--c);display:flex;justify-content:center;align-items:center;gap:4px;white-space:nowrap}
+.newach{margin-top:18px;display:grid;gap:8px}
+</style>
+<div class="lesson" id="lesson" hidden>
+  <div class="lhead" id="lhead"></div>
+  <div class="lbody" id="lbody"></div>
+  <div class="lfoot" id="lfoot"><div class="fin"><div id="fbk"></div><button class="b3 pri cta" id="cta" disabled>Pārbaudīt</button></div></div>
+</div>
+
+<style>
+.modal{position:fixed;inset:0;z-index:60;background:rgba(10,10,14,.55);display:grid;place-items:center;padding:16px}
+.mbox{animation:popin .28s ease-out;background:var(--bg);border-radius:24px;padding:24px;max-width:460px;width:100%;max-height:88vh;overflow:auto;text-align:center;border:2px solid var(--line)}
+.mbox h2{font-size:26px;font-weight:900;margin:8px 0}
+.mbox p{color:var(--soft);margin-bottom:16px}
+.mbox .b3{width:100%;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;max-width:90vw;text-align:center}
+#conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
+.list{display:grid;gap:10px;text-align:left}
+.row{display:flex;align-items:center;gap:12px;padding:12px 14px;border:2px solid var(--line);border-radius:16px;background:var(--card)}
+.row .gt{flex:1}.row .en{font-size:19px;font-weight:900}.row .lv{color:var(--soft);font-size:16px}
+.str{display:flex;gap:3px}.str i{width:7px;height:20px;border-radius:3px;background:var(--lock)}.str i.f{background:var(--amber)}
+.sectitle{font-size:28px;font-weight:900;margin:4px 0 4px}
+.sub{color:var(--soft);margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sc{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+.sc svg{width:30px;height:30px;flex:none}.sc b{font-size:22px;display:block;line-height:1.1}.sc span{color:var(--soft);font-size:14px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:150px;margin-top:10px}
+.week div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:13px;color:var(--soft)}
+.week i{width:100%;max-width:34px;border-radius:8px 8px 4px 4px;background:var(--amber);min-height:4px}
+.week .today i{background:var(--red)}
+.ach{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:2px solid var(--line)}
+.ach .md{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--amber);color:#5a3a00;flex:none}
+.ach.lockd .md{background:var(--lock);color:var(--soft)}.ach.lockd .gt{opacity:.6}
+.ach .gt{flex:1}.ach small{display:block;color:var(--soft);font-size:15px}
+.set{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:2px solid var(--line)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg .b3{min-height:44px;padding:4px 12px;font-size:16px}.seg .b3.on{border-color:var(--blue);color:var(--blue)}
+.tog{width:60px;height:34px;border-radius:99px;border:0;background:var(--lock);position:relative}
+.tog::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .15s}
+.tog.on{background:var(--ok)}.tog.on::after{left:30px}
+.shopi{display:flex;gap:14px;align-items:center;padding:14px;border:2px solid var(--line);border-radius:18px;margin-bottom:12px}
+.shopi .gt{flex:1}.shopi small{display:block;color:var(--soft);font-size:15px;font-weight:700}
+.shopi .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--card);flex:none}
+.shopi .ic svg{width:34px;height:34px}
+.chat{display:grid;gap:12px;margin:14px 0}
+.msg{max-width:88%;padding:12px 16px;border-radius:18px;white-space:pre-wrap;font-size:18px}
+.msg.me{justify-self:end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
+.msg.ai{justify-self:start;background:var(--card);border:2px solid var(--line);border-bottom-left-radius:6px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:2px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 14px;font-size:16px;font-weight:700;min-height:44px}
+.ask{display:flex;gap:8px;align-items:flex-end}
+.ask textarea{flex:1;font:inherit;font-size:18px;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:58px;resize:vertical}
+.ask .b3{min-width:58px;padding:8px 14px}
+.lg{display:grid;gap:8px;margin-top:12px}
+.lr{display:flex;align-items:center;gap:12px;padding:10px 14px;border:2px solid var(--line);border-radius:16px;animation:popin .35s both}
+.lr.me{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--bg))}
+.lr .rk{width:34px;text-align:center;font-weight:900;font-size:20px;color:var(--soft)}
+.lr .rk.m1{color:#e0a400}.lr .rk.m2{color:#8e9aa6}.lr .rk.m3{color:#b0703a}
+.lr .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:19px;flex:none}
+.lr .nm{flex:1;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lr .xp{font-weight:900;white-space:nowrap}
+.lghead{background:linear-gradient(135deg,#f2a81d,#e07b12);color:#2b1d00;border-radius:20px;padding:18px 20px;display:flex;gap:14px;align-items:center;border-bottom:5px solid #b46207}
+.lghead h2{font-size:26px;font-weight:900}.lghead p{font-size:16px}
+.onb{text-align:center;max-width:460px;margin:0 auto;padding-top:20px}
+.onb h1{font-size:clamp(30px,6vw,40px);font-weight:900;margin:14px 0 8px}
+.onb input{width:100%;font:inherit;font-size:22px;padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin:14px 0;text-align:center}
+.onb .opts{margin:16px 0}
+</style>
+<div class="modal" id="modal" hidden><div class="mbox" id="mbox" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" hidden></div>
+<canvas id="conf"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+{
+/* ---------- leaderboard config (Supabase) ---------- */
+const LB_URL='',LB_KEY='';
+/* ---------- content: [english, latvian, pronunciation in Latvian letters] ---------- */
+const UNITS=[
+ {t:'Pamati',d:'Sveicieni un iepazīšanās',c:'#b8323c',l:[
+  {t:'Sveiki!',i:[['Hello','Sveiki','Helou'],['Good morning','Labrīt','Gud mōning'],['Good evening','Labvakar','Gud īvning'],['Goodbye','Uz redzēšanos','Gudbai'],['Thank you','Paldies','Senk jū'],['Please','Lūdzu','Plīz']]},
+  {t:'Iepazīšanās',i:[['My name is Anna','Mani sauc Anna','Mai neim iz Ana'],['What is your name?','Kā jūs sauc?','Vot iz jor neim?'],['Nice to meet you','Prieks iepazīties','Nais tu mīt jū'],['I am from Latvia','Es esmu no Latvijas','Ai em from Latvija'],['How are you?','Kā jums iet?','Hau ā jū?'],['I am fine','Man iet labi','Ai em fain']]},
+  {t:'Jā un nē',i:[['Yes','Jā','Jes'],['No','Nē','Nou'],['Sorry','Atvainojiet','Sori'],['I do not understand','Es nesaprotu','Ai du not anderstend'],['Please speak slowly','Lūdzu, runājiet lēnāk','Plīz spīk slouli'],['Do you speak Latvian?','Vai jūs runājat latviski?','Du jū spīk latvian?']]}]},
+ {t:'Ģimene',d:'Tuvinieki un mīļi vārdi',c:'#7b55d0',l:[
+  {t:'Ģimene',i:[['Mother','Mamma','Madə'],['Father','Tētis','Fādə'],['Son','Dēls','San'],['Daughter','Meita','Dōtə'],['Grandson','Mazdēls','Grendsan'],['Granddaughter','Mazmeita','Grenddōtə']]},
+  {t:'Mīļi vārdi',i:[['I love you','Es tevi mīlu','Ai lav jū'],['I miss you','Man tevis pietrūkst','Ai mis jū'],['How was school?','Kā gāja skolā?','Hau voz skūl?'],['Happy birthday','Daudz laimes dzimšanas dienā','Hepi bērsdei'],['See you soon','Drīz tiksimies','Sī jū sūn'],['Good night','Ar labu nakti','Gud nait']]},
+  {t:'Pa telefonu',i:[['Can you hear me?','Vai tu mani dzirdi?','Ken jū hīr mī?'],['Where are you?','Kur tu esi?','Veə ā jū?'],['I am at home','Es esmu mājās','Ai em et houm'],['Call me','Piezvani man','Kōl mī'],['I will call you tomorrow','Es tev piezvanīšu rīt','Ai vil kōl jū təmorou'],['I am happy','Es priecājos','Ai em hepi']]}]},
+ {t:'Kafejnīcā',d:'Ēdiens un dzērieni',c:'#d9731a',l:[
+  {t:'Dzērieni',i:[['Coffee','Kafija','Kofi'],['Tea','Tēja','Tī'],['Water','Ūdens','Vōtə'],['Milk','Piens','Milk'],['Bread','Maize','Bred'],['Sugar','Cukurs','Šugə']]},
+  {t:'Pasūtīšana',i:[['One coffee please','Vienu kafiju, lūdzu','Van kofi plīz'],['I would like tea','Es vēlētos tēju','Ai vud laik tī'],['Without sugar','Bez cukura','Vizaut šugə'],['The bill please','Rēķinu, lūdzu','Də bil plīz'],['It is delicious','Tas ir garšīgi','It iz dilišəs'],['Is this seat free?','Vai šī vieta ir brīva?','Iz dis sīt frī?']]}]},
+ {t:'Veikalā',d:'Skaitļi un iepirkšanās',c:'#11867f',l:[
+  {t:'Skaitļi',i:[['One','Viens','Van'],['Two','Divi','Tū'],['Three','Trīs','Srī'],['Four','Četri','Fō'],['Five','Pieci','Faiv'],['Ten','Desmit','Ten']]},
+  {t:'Iepirkšanās',i:[['How much is this?','Cik tas maksā?','Hau mač iz dis?'],['Can I pay by card?','Vai varu maksāt ar karti?','Ken ai pei bai kārd?'],['I am just looking','Es tikai skatos','Ai em džast lukin'],['It is too expensive','Tas ir pārāk dārgi','It iz tū ikspensiv'],['Do you have a bag?','Vai jums ir maisiņš?','Du jū hev e beg?'],['That is all thank you','Tas ir viss, paldies','Det iz ōl senk jū']]}]},
+ {t:'Pie ārsta',d:'Veselība un palīdzība',c:'#d0416a',l:[
+  {t:'Ķermenis',i:[['Head','Galva','Hed'],['Back','Mugura','Bek'],['Stomach','Vēders','Stamək'],['Tooth','Zobs','Tūs'],['Hand','Roka','Hend'],['Leg','Kāja','Leg']]},
+  {t:'Pie ārsta',i:[['I need a doctor','Man vajag ārstu','Ai nīd e doktə'],['My back hurts','Man sāp mugura','Mai bek hērts'],['I have a headache','Man sāp galva','Ai hev e hedeik'],['I feel bad','Es jūtos slikti','Ai fīl bed'],['Where is the pharmacy?','Kur ir aptieka?','Veə iz də fāməsi?'],['Call an ambulance','Izsauciet ātro palīdzību','Kōl en embjuləns']]}]},
+ {t:'Ceļojumā',d:'Lidosta, vilciens, viesnīca',c:'#2f7de1',l:[
+  {t:'Ceļš',i:[['Airport','Lidosta','Eəpōt'],['Ticket','Biļete','Tiket'],['Passport','Pase','Pāspōt'],['Train','Vilciens','Trein'],['Bus','Autobuss','Bas'],['Hotel','Viesnīca','Houtel']]},
+  {t:'Lidostā',i:[['Where is the toilet?','Kur ir tualete?','Veə iz də toilet?'],['Where is gate five?','Kur ir piektā izeja?','Veə iz geit faiv?'],['Here is my passport','Lūk, mana pase','Hīə iz mai pāspōt'],['My flight is delayed','Mans reiss kavējas','Mai flait iz dileid'],['I lost my luggage','Es pazaudēju bagāžu','Ai lost mai lagidž'],['Where is the bus stop?','Kur ir autobusa pietura?','Veə iz də bas stop?']]}]},
+ {t:'Mājās',d:'Māja un ikdiena',c:'#8a5a2b',l:[
+  {t:'Māja',i:[['House','Māja','Haus'],['Kitchen','Virtuve','Kičin'],['Bedroom','Guļamistaba','Bedrūm'],['Door','Durvis','Dō'],['Window','Logs','Vindou'],['Table','Galds','Teibl']]},
+  {t:'Ikdiena',i:[['I wake up early','Es ceļos agri','Ai veik ap ērli'],['I drink coffee','Es dzeru kafiju','Ai drink kofi'],['I watch TV','Es skatos televizoru','Ai voč tī vī'],['I cook dinner','Es gatavoju vakariņas','Ai kuk dinə'],['I clean the house','Es uzkopju māju','Ai klīn də haus'],['I go to bed','Es eju gulēt','Ai gou tu bed']]}]},
+ {t:'Laiks',d:'Dienas un pulkstenis',c:'#5363c4',l:[
+  {t:'Nedēļas dienas',i:[['Monday','Pirmdiena','Mandei'],['Tuesday','Otrdiena','Tjūzdei'],['Wednesday','Trešdiena','Venzdei'],['Thursday','Ceturtdiena','Sērzdei'],['Friday','Piektdiena','Fraidei'],['Saturday','Sestdiena','Setədei'],['Sunday','Svētdiena','Sandei']]},
+  {t:'Cik pulkstenis?',i:[['What time is it?','Cik ir pulkstenis?','Vot taim iz it?'],['Today','Šodien','Tədei'],['Tomorrow','Rīt','Təmorou'],['Yesterday','Vakar','Jestədei'],['In the morning','No rīta','In də mōning'],['See you on Monday','Tiksimies pirmdien','Sī jū on Mandei']]}]},
+ {t:'Laikapstākļi',d:'Auksti, silti, līst',c:'#2a8bb0',l:[
+  {t:'Kāds laiks?',i:[['It is cold','Ir auksti','It iz kould'],['It is warm','Ir silti','It iz vōm'],['It is raining','Līst lietus','It iz reinin'],['It is snowing','Snieg','It iz snouin'],['Sun','Saule','San'],['Wind','Vējš','Vind']]}]},
+ {t:'Pilsētā',d:'Ceļa jautāšana un vietas',c:'#9b2d6f',l:[
+  {t:'Kur ir…?',i:[['Where is the station?','Kur ir stacija?','Veə iz də steišən?'],['Turn left','Pagriezieties pa kreisi','Tērn left'],['Turn right','Pagriezieties pa labi','Tērn rait'],['Go straight','Ejiet taisni','Gou streit'],['Is it far?','Vai tas ir tālu?','Iz it fā?'],['It is near','Tas ir tuvu','It iz nīə']]},
+  {t:'Vietas',i:[['Bank','Banka','Benk'],['Post office','Pasts','Poust ofis'],['Shop','Veikals','Šop'],['Church','Baznīca','Čērč'],['Park','Parks','Pāk'],['Hospital','Slimnīca','Hospitəl']]}]},
+ {t:'Saruna',d:'Parunāties ar kaimiņu',c:'#a0522d',l:[
+  {t:'Mazā saruna',i:[['Nice weather today','Šodien jauks laiks','Nais vezə tədei'],['I like it here','Man šeit patīk','Ai laik it hīə'],['What do you do?','Ar ko jūs nodarbojaties?','Vot du jū du?'],['I am retired','Esmu pensijā','Ai em ritaiəd'],['I have two grandchildren','Man ir divi mazbērni','Ai hev tū grenčildrən'],['Have a nice day','Jauku dienu','Hev e nais dei']]}]}
+];
+const ALL=UNITS.flatMap(u=>u.l.flatMap(l=>l.i));
+const FL=UNITS.flatMap((u,ui)=>u.l.map((l,li)=>[ui,li]));
+const K=(ui,li)=>'u'+ui+'l'+li;
+const HEART_MS=30*60*1000;
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+const pad=n=>String(n).padStart(2,'0');
+const dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const dayOff=n=>{const d=new Date();d.setDate(d.getDate()-n);return dstr(d)};
+const today=()=>dayOff(0);
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/[^a-zāčēģīķļņšūž' ]/g,' ').replace(/\s+/g,' ').trim();
+function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+const words=s=>s.replace(/[?!.,]/g,'').split(' ').filter(Boolean);
+
+const I={
+ flame:'<svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 1.7s.7 2.6.7 4.6c0 1.9-1.3 3.5-3.2 3.5S7.7 8.3 7.7 6.3l.03-.36C5.8 8.2 4.7 11.1 4.7 14.2a7.3 7.3 0 0 0 14.6 0c0-5-2.4-9.5-5.8-12.5zM12 20a3 3 0 0 1-3-2.9c0-1.4.9-2.4 2.4-2.7 1.5-.3 3-1 3.9-2.2.3 1.1.5 2.2.5 3.4A3.9 3.9 0 0 1 12 20z"/></svg>',
+ amber:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 2 4 8l3 12h10l3-12z" fill="#f2a81d" stroke="#b97a06" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 2 9 8l3 12 3-12zM4 8h16" fill="none" stroke="#b97a06" stroke-width="1.2" opacity=".7"/></svg>',
+ heart:'<svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.3 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1A6 6 0 0 1 16.5 3C19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5z"/></svg>',
+ spk:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>',
+ turtle:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 11.5a2.5 2.5 0 0 0-2-2.45A7 7 0 0 0 4 11v1H2.5v2H4.5l-1 3h2.2l.9-2.5h7.8l.9 2.5h2.2l-1-3h.5a2.5 2.5 0 0 0 2.5-2.5zM6 11a5 5 0 0 1 10 0z"/></svg>',
+ mic:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.6 7.1L12 17.6l-6.4 3.7 1.6-7.1L1.8 9.4 9 8.6z"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="m9 16.2-4.2-4.2-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>',
+ lock:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 9V7A5 5 0 0 0 7 7v2H5v13h14V9zm-8-2a3 3 0 0 1 6 0v2H9zm4 9.7V19h-2v-2.3a2 2 0 1 1 2 0z"/></svg>',
+ chest:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 10h16v10H4zM5 4h14a2 2 0 0 1 2 2v3H3V6a2 2 0 0 1 2-2zm5 6h4v4h-4z"/></svg>',
+ book:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1 3v14h11V5z"/><path d="M9 8h7v2H9zm0 4h7v2H9z"/></svg>',
+ home:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 12h3v9h6v-6h2v6h6v-9h3z"/></svg>',
+ chat:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 1-2zm3 6v2h2V9zm4 0v2h2V9zm4 0v2h2V9z"/></svg>',
+ shop:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16l1 5a3 3 0 0 1-5.5 1.6A3 3 0 0 1 12 12a3 3 0 0 1-3.5-1.4A3 3 0 0 1 3 9zm1 9.5a4.8 4.8 0 0 0 2 .5V20h10v-6a4.8 4.8 0 0 0 2-.5V22H5z"/></svg>',
+ user:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-9 2.2-9 5.5V22h18v-2.5c0-3.3-4.6-5.5-9-5.5z"/></svg>',
+ trophy:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6v2H2v3a5 5 0 0 0 4.6 5A6 6 0 0 0 11 15.9V19H7v3h10v-3h-4v-3.1A6 6 0 0 0 17.4 12 5 5 0 0 0 22 7V4h-4zM4 7V6h2v4a3 3 0 0 1-2-3zm16 0a3 3 0 0 1-2 3V6h2z"/></svg>',
+ shield:'<svg viewBox="0 0 24 24" fill="#2f7de1"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5z"/><path d="m10.5 15.5-3-3 1.4-1.4 1.6 1.6 4.6-4.6 1.4 1.4z" fill="#fff"/></svg>',
+ bolt:'<svg viewBox="0 0 24 24" fill="#7b55d0"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+ send:'<svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M2 21 23 12 2 3v7l15 2-15 2z"/></svg>'
+};
+function mascot(mood,size){
+  size=size||90;
+  const eye=mood==='happy'?'<path d="M40 47q4-5 8 0" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/>':'<circle cx="44" cy="46" r="4.2" fill="#111"/><circle cx="45.4" cy="44.6" r="1.4" fill="#fff"/>';
+  const beak=mood==='happy'?'<path d="M20 47l-12 2 12 5z" fill="#f08a24"/><path d="M20 50l-10 1" stroke="#a5520f" stroke-width="1.5"/>':'<path d="M20 46l-12 4 12 3z" fill="#f08a24"/>';
+  const tear=mood==='sad'?'<path d="M46 47q2 4 0 6q-2-2 0-6z" fill="#5aa9ff"/>':'';
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="54" cy="94" rx="26" ry="4" fill="rgba(0,0,0,.12)"/><path d="M78 62q18 6 16 20-10-4-20-8z" fill="#3a4a5c"/><ellipse cx="52" cy="62" rx="30" ry="30" fill="#f5c518"/><path d="M52 60v30" stroke="#1d1d22" stroke-width="7" stroke-linecap="round"/><path d="M68 54q14 6 12 22-12-6-16-16z" fill="#5f7a8f"/><path d="M22 46a30 26 0 0 1 58-6q-6 6-28 8-18 1-30-2z" fill="#1d1d22"/><ellipse cx="45" cy="49" rx="13" ry="10" fill="#fff"/>'+eye+beak+tear+'<path d="M44 91l-3 6M58 91l3 6" stroke="#8a6d3b" stroke-width="3" stroke-linecap="round"/></svg>';
+}
+const PRAISE=['Lieliski!','Pareizi!','Izcili!','Tieši tā!','Super!','Malacis!'];
+const CHEER=['Tu vari!','Turpini tā!','Katru dienu mazliet — un izdosies!','Kļūdīties ir normāli!','Vēl viena nodarbība?'];
+
+/* ---------- state ---------- */
+const DEF={name:'',goal:20,onboard:false,xp:0,amber:50,hearts:5,heartsAt:0,streak:0,best:0,last:'',freeze:0,dbl:0,done:{},chests:{},seen:{},mist:{},days:{},ach:{},sound:true,perfect:0,spoke:0,asked:0,bestCombo:0,uid:''};
+let st;try{st=Object.assign({},DEF,JSON.parse(localStorage.getItem('runa2')||'{}'))}catch(e){st=Object.assign({},DEF)}
+if(!st.uid){st.uid=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2))}
+const save=()=>{try{localStorage.setItem('runa2',JSON.stringify(st))}catch(e){}};
+function regen(){
+  if(st.hearts>=5){st.hearts=5;st.heartsAt=0;return}
+  if(!st.heartsAt)st.heartsAt=Date.now();
+  const n=Math.floor((Date.now()-st.heartsAt)/HEART_MS);
+  if(n>0){st.hearts=Math.min(5,st.hearts+n);st.heartsAt=st.hearts>=5?0:st.heartsAt+n*HEART_MS}
+}
+function checkStreak(){
+  if(!st.last||st.last===today()||st.last===dayOff(1))return;
+  if(st.freeze>0&&st.last===dayOff(2)){st.freeze--;st.last=dayOff(1);toast('Sērijas sargs izglāba tavu sēriju!');return}
+  st.streak=0;
+}
+function bumpStreak(){
+  const t=today();if(st.last===t)return false;
+  st.streak=(st.last===dayOff(1))?st.streak+1:1;st.last=t;st.best=Math.max(st.best,st.streak);return true;
+}
+
+/* ---------- sound, speech, confetti ---------- */
+let AC=null;
+function tone(seq){if(!st.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime+.01;seq.forEach(([f,d,s,type,v])=>{s=s||0;const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+s);g.gain.exponentialRampToValueAtTime(v||.2,t0+s+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+s+d);o.connect(g).connect(AC.destination);o.start(t0+s);o.stop(t0+s+d+.05)})}catch(e){}}
+const SND={ok:c=>{const m=1+Math.min(c||0,12)*.045;tone([[660*m,.13],[990*m,.22,.1]])},combo:()=>tone([[784,.1],[988,.1,.08],[1175,.1,.16],[1568,.3,.24]]),bad:()=>tone([[200,.28,0,'square',.06],[150,.32,.14,'square',.06]]),win:()=>tone([[523,.16],[659,.16,.13],[784,.16,.26],[1047,.45,.39]]),tap:()=>tone([[520,.05,0,'sine',.08]]),coin:()=>tone([[988,.08],[1319,.25,.08]])};
+let T=null,D=null,S=null;
+function say(text,slow){
+  if(T){T.speak(text,{language:'en',rate:slow?0.7:0.92}).catch(e=>{if(e&&e.code==='not_granted'){T=null;say(text,slow)}});return}
+  if('speechSynthesis' in window){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=slow?0.6:0.88;const v=speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+}
+const canHear=()=>!!T||('speechSynthesis' in window);
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(window.confetti){const C=['#b8323c','#f2a81d','#2f7de1','#2f9e57','#7b55d0','#f5c518'];window.confetti({particleCount:140,spread:100,startVelocity:45,origin:{y:.35},colors:C,zIndex:90});setTimeout(()=>{window.confetti({particleCount:60,angle:60,spread:60,origin:{x:0,y:.7},colors:C,zIndex:90});window.confetti({particleCount:60,angle:120,spread:60,origin:{x:1,y:.7},colors:C,zIndex:90})},250);return}
+  const c=$('#conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const cols=['#b8323c','#f2a81d','#2f7de1','#2f9e57','#7b55d0','#f5c518'];
+  const P=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,c:rand(cols),a:Math.random()*6,va:(Math.random()-.5)*.3}));
+  let f=0;(function loop(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++f<160)requestAnimationFrame(loop);else x.clearRect(0,0,c.width,c.height)})();
+}
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600)}
+function modal(html){$('#mbox').innerHTML=html;$('#modal').hidden=false}
+function closeModal(){$('#modal').hidden=true}
+
+/* ---------- top bar & nav ---------- */
+let lastTop={};
+function renderTop(){
+  regen();
+  const now={s:st.streak,a:st.amber,h:st.hearts};
+  const s=$('#sStreak');s.innerHTML=I.flame+st.streak;s.classList.toggle('off',st.last!==today());
+  $('#sAmber').innerHTML=I.amber+st.amber;
+  $('#sHearts').innerHTML=I.heart+st.hearts;
+  [['s','#sStreak'],['a','#sAmber'],['h','#sHearts']].forEach(([k,id])=>{if(lastTop[k]!==undefined&&lastTop[k]!==now[k]){const e=$(id);e.classList.remove('popa');void e.offsetWidth;e.classList.add('popa')}});
+  lastTop=now;
+}
+const TABS=[['path','Mācīties',I.home],['words','Vārdi',I.book],['league','Līga',I.trophy],['teacher','Skolotājs',I.chat],['profile','Profils',I.user]];
+let tab='path';
+function renderNav(){$('#nav').innerHTML=TABS.map(([k,l,ic])=>'<button data-tab="'+k+'" class="'+(tab===k?'on':'')+'">'+ic+'<span>'+l+'</span></button>').join('')}
+function go(t){tab=t;renderNav();renderTop();VIEWS[t]();window.scrollTo(0,0)}
+
+/* ---------- views ---------- */
+function goalCard(){
+  const x=st.days[today()]||0,p=Math.min(100,Math.round(100*x/st.goal));
+  return '<div class="card goal">'+mascot(p>=100?'happy':'n',64)+'<div class="gt"><h3>'+(p>=100?'Dienas mērķis sasniegts!':'Dienas mērķis')+'</h3><small>'+x+' no '+st.goal+' XP šodien'+(st.dbl>Date.now()?' · dubultie XP ieslēgti':'')+'</small><div class="meter"><i style="width:'+p+'%"></i></div></div></div>';
+}
+function lessonState(ui,li){
+  if(st.done[K(ui,li)])return'done';
+  const idx=FL.findIndex(([a,b])=>a===ui&&b===li);
+  return FL.slice(0,idx).every(([a,b])=>st.done[K(a,b)])?'cur':'lock';
+}
+const OFF=[0,56,84,56,0,-56,-84,-56];
+function weekKey(d){d=d||new Date();const t=new Date(d.getFullYear(),d.getMonth(),d.getDate());const day=(t.getDay()+6)%7;t.setDate(t.getDate()-day+3);const f=new Date(t.getFullYear(),0,4);const w=1+Math.round(((t-f)/864e5-3+((f.getDay()+6)%7))/7);return t.getFullYear()+'-W'+pad(w)}
+function weekXP(){const d=new Date();const day=(d.getDay()+6)%7;let x=0;for(let i=0;i<=day;i++)x+=st.days[dayOff(i)]||0;return x}
+const lbOn=()=>!!(LB_URL&&LB_KEY);
+const lbH=()=>({apikey:LB_KEY,Authorization:'Bearer '+LB_KEY,'Content-Type':'application/json'});
+function lbPush(){
+  if(!lbOn()||!st.name)return;
+  fetch(LB_URL+'/rest/v1/scores?on_conflict=id,week',{method:'POST',headers:Object.assign(lbH(),{Prefer:'resolution=merge-duplicates,return=minimal'}),body:JSON.stringify([{id:st.uid,week:weekKey(),name:st.name.slice(0,30),xp:weekXP()}])}).catch(()=>{});
+}
+async function lbFetch(){
+  const r=await fetch(LB_URL+'/rest/v1/scores?week=eq.'+encodeURIComponent(weekKey())+'&select=id,name,xp&order=xp.desc&limit=50',{headers:lbH()});
+  if(!r.ok)throw new Error('lb');return r.json();
+}
+const AVC=['#b8323c','#7b55d0','#2f7de1','#11867f','#d9731a','#d0416a','#5363c4','#a0522d'];
+function daysLeft(){const d=new Date();return 7-((d.getDay()+6)%7)}
+const VIEWS={
+ path(){
+  let h=goalCard(),n=0;
+  const mc=Object.keys(st.mist).length;
+  if(mc)h+='<button class="card practice" data-act="practice">'+'<span class="stat hr">'+I.heart+'</span><span class="gt"><b>Atkārto kļūdas</b><br><small style="color:var(--soft)">'+mc+' vārdi gaida · atgūsti sirsniņu</small></span><span class="b3 blue" style="display:grid;place-items:center">Sākt</span></button>';
+  UNITS.forEach((u,ui)=>{
+    h+='<section class="unit"><div class="uhead" style="--uc:'+u.c+'"><div><div class="uno">'+(ui+1)+'. nodaļa</div><h2>'+esc(u.t)+'</h2><p>'+esc(u.d)+'</p></div><button class="b3 ughost" data-guide="'+ui+'">Vārdi</button></div><div class="path">';
+    u.l.forEach((l,li)=>{
+      const s=lessonState(ui,li);
+      h+='<div class="nwrap" style="--x:'+OFF[n%8]+'px;animation-delay:'+Math.min(n++,14)*45+'ms">'+(s==='cur'?'<div class="startbub" style="--uc:'+u.c+'">Sākt</div>':'')+'<button class="node '+s+'" style="--uc:'+u.c+'" data-lesson="'+ui+'-'+li+'" aria-label="'+esc(l.t)+'">'+(s==='done'?I.check:s==='lock'?I.lock:I.star)+'</button><div class="nlabel">'+esc(l.t)+'</div></div>';
+    });
+    const allDone=u.l.every((l,li)=>st.done[K(ui,li)]),cl=st.chests[ui];
+    h+='<div class="nwrap" style="--x:'+OFF[n++%8]+'px"><button class="node chest '+(cl?'done':allDone?'':'lock')+'" style="--uc:var(--amber)" data-chest="'+ui+'" aria-label="Lāde">'+I.chest+'</button><div class="nlabel">'+(cl?'Atvērta':'Lāde: +30 dzintari')+'</div></div>';
+    h+='</div></section>';
+  });
+  h+='<div class="mascotside">'+mascot('n',110)+'</div><p class="sub" style="text-align:center">Jaunas nodaļas drīzumā!</p>';
+  $('#view').innerHTML=h;
+ },
+ league(){
+  let h='<div class="lghead">'+I.trophy.replace('<svg','<svg width="52" height="52"')+'<div><h2>Dzintara līga</h2><p>Šīs nedēļas XP · beidzas pēc '+daysLeft()+(daysLeft()===1?' dienas':' dienām')+'</p></div></div>';
+  if(!lbOn()){h+='<div class="card" style="margin-top:14px;display:flex;gap:12px;align-items:center">'+mascot('n',64)+'<p>Līga tiek gatavota! Drīz šeit varēsi sacensties ar citiem par nedēļas XP. Tev šonedēļ: <b>'+weekXP()+' XP</b>.</p></div>';$('#view').innerHTML=h;return}
+  if(!st.name){h+='<div class="card" style="margin-top:14px;text-align:center"><p style="margin-bottom:12px">Lai piedalītos līgā, ievadi savu vārdu.</p><button class="b3 pri" data-act="rename">Pievienot vārdu</button></div>';$('#view').innerHTML=h;return}
+  h+='<div class="lg" id="lg"><p class="sub">Ielādē…</p></div>';$('#view').innerHTML=h;
+  lbPush();
+  lbFetch().then(rows=>{
+    const el=$('#lg');if(!el)return;
+    if(!rows.some(r=>r.id===st.uid))rows.push({id:st.uid,name:st.name,xp:weekXP()});
+    rows.forEach(r=>{if(r.id===st.uid)r.xp=Math.max(r.xp,weekXP())});rows.sort((a,b)=>b.xp-a.xp);
+    el.innerHTML=rows.map((r,i)=>{const nm=String(r.name||'?');return '<div class="lr'+(r.id===st.uid?' me':'')+'" style="animation-delay:'+Math.min(i,12)*40+'ms"><span class="rk'+(i<3?' m'+(i+1):'')+'">'+(i+1)+'</span><span class="av" style="background:'+AVC[[...nm].reduce((a,c)=>a+c.charCodeAt(0),0)%AVC.length]+'">'+esc(nm[0].toUpperCase())+'</span><span class="nm">'+esc(nm)+(r.id===st.uid?' (tu)':'')+'</span><span class="xp">'+(+r.xp||0)+' XP</span></div>'}).join('')+(rows.length<2?'<p class="sub" style="margin-top:10px">Pagaidām esi viens. Uzaicini draugus vai ģimeni!</p>':'');
+  }).catch(()=>{const el=$('#lg');if(el)el.innerHTML='<p class="sub">Neizdevās ielādēt līgu. Pārbaudi internetu un mēģini vēlreiz.</p>'});
+ },
+ words(){
+  const n=Object.keys(st.seen).length;
+  let h='<h1 class="sectitle">Mani vārdi</h1><p class="sub">Iemācīti '+n+' no '+ALL.length+'. Stabiņi rāda, cik labi tu zini katru vārdu.</p>';
+  UNITS.forEach((u,ui)=>{
+    const seen=u.l.flatMap(l=>l.i).filter(it=>st.seen[it[0]]);
+    const tot=u.l.reduce((a,l)=>a+l.i.length,0);
+    h+='<h2 style="font-size:22px;margin:22px 0 10px;color:'+u.c+'">'+esc(u.t)+' <span style="color:var(--soft);font-size:16px">'+seen.length+'/'+tot+'</span></h2>';
+    h+=seen.length?'<div class="list">'+seen.map(it=>wordRow(it)).join('')+'</div>':'<p class="sub">Pabeidz nodarbības šajā nodaļā, lai šeit parādītos vārdi.</p>';
+  });
+  $('#view').innerHTML=h;
+ },
+ teacher(){
+  let h='<h1 class="sectitle">Jautā skolotājam</h1><p class="sub">Jautā latviski. Skolotājs atbildēs vienkārši un ar izrunu.</p>';
+  if(!S){h+='<div class="card" style="display:flex;gap:12px;align-items:center">'+mascot('n',64)+'<p>Skolotājs strādā, kad lapa ir atvērta Claude lietotnē. Pārējās nodarbības darbojas arī bez viņa.</p></div>';$('#view').innerHTML=h;return}
+  h+='<div class="chat" id="chat">'+(CHAT.length?CHAT.map(m=>'<div class="msg '+(m.role==='user'?'me':'ai')+'">'+esc(m.content)+'</div>').join(''):'<div class="msg ai">Sveiki! Es esmu Zīlīte. Ko tu gribētu pateikt angliski?</div>')+'</div>';
+  h+='<div class="chips">'+['Kā pajautāt ceļu uz staciju?','Kā pieteikties pie ārsta?','Kāda starpība starp „a” un „the”?','Kā pateikt „man garšo kafija”?'].map(c=>'<button class="chip" data-chip="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>';
+  h+='<div class="ask"><textarea id="q" rows="2" placeholder="Uzraksti savu jautājumu…"></textarea>'+(D?'<button class="b3" id="qmic" aria-label="Runāt">'+I.mic.replace('<svg','<svg width="26" height="26"')+'</button>':'')+'<button class="b3 pri" id="qsend" aria-label="Sūtīt">'+I.send+'</button></div>';
+  $('#view').innerHTML=h;
+ },
+ shop(){
+  regen();
+  const items=[
+   ['refill','Pilnas sirsniņas','Atjauno visas 5 sirsniņas',100,'<span style="color:var(--bad)">'+I.heart.replace('class="ico"','width="34" height="34"')+'</span>',st.hearts>=5?'Jau pilnas':''],
+   ['freeze','Sērijas sargs','Saglabā sēriju, ja izlaid vienu dienu. Tev ir: '+st.freeze+'/2',50,I.shield,st.freeze>=2?'Maksimums':''],
+   ['dbl','Dubultie XP','15 minūtes visi XP divkārši',80,I.bolt,st.dbl>Date.now()?'Ieslēgts':'']
+  ];
+  let h='<h1 class="sectitle">Veikals</h1><p class="sub">Tev ir '+I.amber+' <b>'+st.amber+'</b> dzintari. Tos nopelni nodarbībās un lādēs.</p>';
+  h+=items.map(([id,t,d,c,ic,dis])=>'<div class="shopi"><div class="ic">'+ic+'</div><div class="gt">'+t+'<small>'+d+'</small></div><button class="b3 gold" data-buy="'+id+'" '+(dis||st.amber<c?'disabled':'')+'>'+(dis||(I.amber+' '+c))+'</button></div>').join('');
+  $('#view').innerHTML=h;
+ },
+ profile(){
+  const lessons=Object.keys(st.done).length,wordsN=Object.keys(st.seen).length;
+  let h='<div style="display:flex;gap:14px;align-items:center">'+mascot('happy',80)+'<div><h1 class="sectitle">'+esc(st.name||'Mans profils')+'</h1><p class="sub" style="margin:0">Dienas mērķis: '+st.goal+' XP</p></div></div>';
+  h+='<h2 style="font-size:22px;margin:20px 0 10px">Statistika</h2><div class="grid2">'+
+   [[I.flame.replace('class="ico"','style="color:#f0791a"'),st.streak,'Dienu sērija'],[I.star.replace('<svg','<svg style="color:var(--amber)"'),st.xp,'Kopā XP'],[I.check.replace('<svg','<svg style="color:var(--ok)"'),lessons+'/'+FL.length,'Nodarbības'],[I.book.replace('<svg','<svg style="color:var(--blue)"'),wordsN,'Vārdi']]
+   .map(([ic,v,l])=>'<div class="sc">'+ic+'<div><b>'+v+'</b><span>'+l+'</span></div></div>').join('')+'</div>';
+  h+='<p class="sub" style="margin-top:8px">Labākais kombo: '+(st.bestCombo||0)+' · Garākā sērija: '+st.best+(st.best===1?' diena':' dienas')+'</p>';
+  const wk=[6,5,4,3,2,1,0].map(n=>{const d=new Date();d.setDate(d.getDate()-n);return[dstr(d),['Sv','P','O','T','C','Pk','S'][d.getDay()],n===0]});
+  const mx=Math.max(st.goal,...wk.map(w=>st.days[w[0]]||0));
+  h+='<h2 style="font-size:22px;margin:20px 0 0">Šī nedēļa</h2><div class="card"><div class="week">'+wk.map(([k,l,t])=>{const v=st.days[k]||0;return'<div class="'+(t?'today':'')+'"><span>'+v+'</span><i style="height:'+Math.max(3,Math.round(100*v/mx))+'%"></i>'+l+'</div>'}).join('')+'</div></div>';
+  h+='<h2 style="font-size:22px;margin:22px 0 4px">Sasniegumi</h2>'+ACH.map(([id,t,d])=>'<div class="ach '+(st.ach[id]?'':'lockd')+'"><div class="md">'+(st.ach[id]?I.star.replace('<svg','<svg width="28" height="28"'):I.lock.replace('<svg','<svg width="24" height="24"'))+'</div><div class="gt">'+t+'<small>'+d+'</small></div></div>').join('');
+  h+='<h2 style="font-size:22px;margin:22px 0 4px">Iestatījumi</h2>';
+  h+='<div class="set"><span>Vārds</span><button class="b3" data-act="rename" style="min-height:44px">'+esc(st.name||'Pievienot')+'</button></div>';
+  h+='<div class="set"><span>Dienas mērķis</span><div class="seg">'+[10,20,30,50].map(g=>'<button class="b3 '+(st.goal===g?'on':'')+'" data-goal="'+g+'">'+g+'</button>').join('')+'</div></div>';
+  h+='<div class="set"><span>Skaņas efekti</span><button class="tog '+(st.sound?'on':'')+'" data-act="sound" aria-label="Skaņas efekti" aria-pressed="'+st.sound+'"></button></div>';
+  h+='<div class="set"><span>Sākt no jauna</span><button class="b3" data-act="reset" style="min-height:44px;color:var(--bad)">Dzēst progresu</button></div>';
+  h+='<p class="sub" style="margin-top:14px;font-size:15px">Progress tiek saglabāts šajā ierīcē. Izruna latviešu burtiem ir aptuvena: vislabāk klausies un atkārto.</p>';
+  $('#view').innerHTML=h;
+ }
+};
+function wordRow(it){
+  const s=Math.min(5,st.seen[it[0]]||0);
+  return '<div class="row"><button class="b3" data-say="'+esc(it[0])+'" aria-label="Klausīties" style="min-height:48px;padding:6px 12px;color:var(--blue)">'+I.spk.replace('<svg','<svg width="24" height="24"')+'</button><div class="gt"><div class="en">'+esc(it[0])+'</div><div class="lv">'+esc(it[1])+' · <span style="color:var(--red)">'+esc(it[2])+'</span></div></div><div class="str" aria-label="Zināšanas '+s+' no 5">'+[1,2,3,4,5].map(k=>'<i class="'+(k<=s?'f':'')+'"></i>').join('')+'</div></div>';
+}
+
+/* ---------- achievements ---------- */
+const ACH=[
+ ['first','Pirmais solis','Pabeidz pirmo nodarbību',()=>Object.keys(st.done).length>=1],
+ ['perfect','Bez kļūdām','Pabeidz nodarbību bez nevienas kļūdas',()=>st.perfect>=1],
+ ['s3','Iekurts','Mācies 3 dienas pēc kārtas',()=>st.best>=3],
+ ['s7','Nedēļa pēc kārtas','Mācies 7 dienas pēc kārtas',()=>st.best>=7],
+ ['x100','Simtnieks','Savāc 100 XP',()=>st.xp>=100],
+ ['x500','Pieci simti','Savāc 500 XP',()=>st.xp>=500],
+ ['w25','Vārdu krājējs','Iemācies 25 vārdus un frāzes',()=>Object.keys(st.seen).length>=25],
+ ['w60','Vārdu meistars','Iemācies 60 vārdus un frāzes',()=>Object.keys(st.seen).length>=60],
+ ['unit','Nodaļa pabeigta','Pabeidz visu nodaļu',()=>UNITS.some((u,ui)=>u.l.every((l,li)=>st.done[K(ui,li)]))],
+ ['speak','Runātājs','Pareizi pasaki frāzi skaļi',()=>st.spoke>=1],
+ ['ask','Zinātkārais','Uzdod jautājumu skolotājam',()=>st.asked>=1],
+ ['c5','Iekūrās!','Atbildi pareizi 5 reizes pēc kārtas',()=>(st.bestCombo||0)>=5],
+ ['c10','Kombo meistars','Atbildi pareizi 10 reizes pēc kārtas',()=>(st.bestCombo||0)>=10],
+ ['w120','Vārdu bagātnieks','Iemācies 120 vārdus un frāzes',()=>Object.keys(st.seen).length>=120],
+ ['all','Kursa absolvents','Pabeidz visas nodaļas',()=>FL.every(([a,b])=>st.done[K(a,b)])]
+];
+function checkAch(){const n=[];ACH.forEach(([id,t,d,f])=>{if(!st.ach[id]&&f()){st.ach[id]=Date.now();n.push(t)}});return n}
+
+/* ---------- lesson engine ---------- */
+let L=null;
+function optsFrom(it,pool,field,n){
+  const others=shuf(pool.filter(x=>x!==it&&x[field]!==it[field])).slice(0,n-1).map(x=>x[field]);
+  return shuf([it[field],...others]);
+}
+function pickType(it,k,pool){
+  const long=words(it[0]).length>=3;
+  let types=long?['build','choose','listen','build']:['choose','listen','type','choose'];
+  if(!canHear())types=types.filter(t=>t!=='listen'&&t!=='type');
+  return {t:types[k%types.length],it,pool};
+}
+function genLesson(items,pool,review){
+  const ex=[];
+  items.forEach((it,k)=>{if(!review&&!st.seen[it[0]])ex.push({t:'intro',it});ex.push(pickType(it,k,pool))});
+  if(items.length>=4)ex.splice(Math.min(ex.length,7),0,{t:'match',its:shuf(items).slice(0,5)});
+  shuf(items).slice(0,4).forEach((it,k)=>ex.push(pickType(it,k+1,pool)));
+  if(D)ex.splice(Math.max(3,ex.length-3),0,{t:'speak',it:rand(items)});
+  return ex;
+}
+function startSession(items,opt){
+  L={items,key:opt.key||null,ui:opt.ui,review:!!opt.review,ex:genLesson(items,opt.pool||items,!!opt.review),i:0,ok:0,bad:0,combo:0,maxCombo:0,lastH:st.hearts,t0:Date.now(),phase:'ans',noSpeak:false};
+  $('#lesson').hidden=false;document.body.classList.add('inlesson');closeModal();renderEx();
+}
+function head(bump){
+  const p=Math.round(100*(L.i+(L.phase==='fb'?1:0))/L.ex.length);
+  const lh=$('#lhead');let bar=lh.querySelector('.pbar');
+  if(!bar){lh.innerHTML='<button class="x" data-act="quit" aria-label="Iziet">×</button><span id="cbw"></span><div class="pbar"><i></i></div><span class="lh"></span>';bar=lh.querySelector('.pbar')}
+  bar.classList.toggle('fire',L.combo>=5);bar.firstChild.style.width=p+'%';
+  const cbw=$('#cbw');cbw.innerHTML=L.combo>=2?'<span class="cb'+(L.combo>=5?' big':'')+(bump?' bump':'')+'">'+I.flame+L.combo+'</span>':'';
+  const h=lh.querySelector('.lh');h.innerHTML=L.review?'<span style="color:var(--blue);font-size:16px">Treniņš</span>':I.heart+st.hearts;
+  if(!L.review&&st.hearts<L.lastH)h.classList.add('hb');else h.classList.remove('hb');L.lastH=st.hearts;
+}
+function streakMsg(n){
+  const t=n>=10?n+' pēc kārtas! Neapturama!':n>=5?n+' pēc kārtas! Tu deg!':n+' pēc kārtas!';
+  const lh=$('#lhead');lh.querySelectorAll('.streakmsg').forEach(e=>e.remove());
+  const d=document.createElement('div');d.className='streakmsg';d.textContent=t;lh.appendChild(d);setTimeout(()=>d.remove(),1700);
+}
+function miniBurst(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(window.confetti){window.confetti({particleCount:45,spread:70,startVelocity:30,origin:{y:.08},colors:['#f2a81d','#f0791a','#f5c518','#b8323c'],scalar:.9,zIndex:90});return}
+  const c=$('#conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const cols=['#f2a81d','#f0791a','#f5c518','#b8323c'];
+  const P=Array.from({length:50},()=>({x:innerWidth/2,y:60,vx:(Math.random()-.5)*10,vy:Math.random()*4+1,r:Math.random()*5+3,c:rand(cols)}));
+  let f=0;(function loop(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.25;p.x+=p.vx;p.y+=p.vy;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});if(++f<70)requestAnimationFrame(loop);else x.clearRect(0,0,c.width,c.height)})();
+}
+function setCta(txt,enabled,cls){const b=$('#cta');b.textContent=txt;b.disabled=!enabled;b.className='b3 cta '+(cls||'pri')}
+function foot(cls,html){$('#lfoot').className='lfoot '+(cls||'');$('#fbk').innerHTML=html||''}
+function renderEx(){
+  const e=L.ex[L.i];L.phase='ans';L.sel=null;L.cur=null;
+  head();foot();setCta('Pārbaudīt',false);
+  const b=$('#lbody');b.classList.remove('locked');b.scrollTop=0;
+  const combo='';
+  const it=e.it;let h='';
+  if(e.t==='intro'){
+    st.seen[it[0]]=st.seen[it[0]]||1;
+    h='<div class="intro"><span class="tag">Jauns vārds</span><div>'+mascot('happy',96)+'</div><div class="en">'+esc(it[0])+'</div><div class="lv">'+esc(it[1])+'</div><div class="pron">Izruna: <b>'+esc(it[2])+'</b></div>'+(canHear()?'<div class="bigspk" style="margin-top:18px"><button class="b3 blue spk sm" data-say="'+esc(it[0])+'" aria-label="Klausīties">'+I.spk+'</button><button class="b3 spk sm" data-slow="'+esc(it[0])+'" aria-label="Lēnāk" style="color:var(--blue)">'+I.turtle+'</button></div>':'')+'</div>';
+    b.innerHTML=h;setCta('Turpināt',true);say(it[0]);return;
+  }
+  if(e.t==='choose'){
+    e.opts=e.opts||optsFrom(it,e.pool.length>=4?e.pool:ALL,0,4);
+    h=combo+'<p class="ins">Kā to pateikt angliski?</p><div class="say">'+mascot('n',72)+'<div class="bubble">'+esc(it[1])+'</div></div><div class="opts">'+e.opts.map((o,k)=>'<button class="b3 opt" data-opt="'+k+'"><span class="k">'+(k+1)+'</span>'+esc(o)+'</button>').join('')+'</div>';
+    L.cur={check:()=>({ok:e.opts[L.sel]===it[0]})};
+  }
+  if(e.t==='listen'){
+    e.opts=e.opts||optsFrom(it,e.pool.length>=4?e.pool:ALL,1,4);
+    h=combo+'<p class="ins">Ko tu dzirdi?</p><div class="bigspk"><button class="b3 blue spk" data-say="'+esc(it[0])+'" aria-label="Klausīties">'+I.spk+'</button><button class="b3 spk sm" data-slow="'+esc(it[0])+'" aria-label="Lēnāk" style="color:var(--blue);align-self:end">'+I.turtle+'</button></div><div class="opts">'+e.opts.map((o,k)=>'<button class="b3 opt" data-opt="'+k+'"><span class="k">'+(k+1)+'</span>'+esc(o)+'</button>').join('')+'</div>';
+    L.cur={check:()=>({ok:e.opts[L.sel]===it[1]})};say(it[0]);
+  }
+  if(e.t==='build'){
+    if(!e.tiles){const tw=words(it[0]);const tl=new Set(tw.map(w=>w.toLowerCase()));const dis=shuf([...new Set((e.pool.length>=4?e.pool:ALL).filter(x=>x!==it).flatMap(x=>words(x[0])))].filter(w=>!tl.has(w.toLowerCase()))).slice(0,3);e.tiles=shuf(tw.concat(dis))}
+    L.picked=[];
+    h=combo+'<p class="ins">Saliec teikumu angliski</p><div class="say">'+mascot('n',72)+'<div class="bubble">'+esc(it[1])+'</div></div><div class="ansline" id="ansl"></div><div class="bank" id="bank">'+e.tiles.map((w,k)=>'<button class="b3 tile" data-tile="'+k+'">'+esc(w)+'</button>').join('')+'</div>';
+    L.cur={check:()=>({ok:norm(L.picked.map(k=>e.tiles[k]).join(' '))===norm(it[0])})};
+  }
+  if(e.t==='type'){
+    h=combo+'<p class="ins">Uzraksti, ko dzirdi</p><div class="bigspk"><button class="b3 blue spk" data-say="'+esc(it[0])+'" aria-label="Klausīties">'+I.spk+'</button><button class="b3 spk sm" data-slow="'+esc(it[0])+'" aria-label="Lēnāk" style="color:var(--blue);align-self:end">'+I.turtle+'</button></div><textarea class="tin" id="tin" placeholder="Raksti angliski…" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>';
+    L.cur={check:()=>{const a=norm($('#tin').value),t=norm(it[0]);if(a===t)return{ok:true};const d=lev(a,t);return d<=Math.max(1,Math.floor(t.length/8))?{ok:true,near:true}:{ok:false}}};
+    say(it[0]);
+  }
+  if(e.t==='match'){
+    e.L=e.L||shuf(e.its);e.R=e.R||shuf(e.its);L.m={sel:null,done:0};
+    h='<p class="ins">Atrodi pārus</p><div class="match"><div class="col">'+e.L.map((x,k)=>'<button class="b3 opt" data-m="L'+k+'">'+esc(x[0])+'</button>').join('')+'</div><div class="col">'+e.R.map((x,k)=>'<button class="b3 opt" data-m="R'+k+'">'+esc(x[1])+'</button>').join('')+'</div></div>';
+  }
+  if(e.t==='speak'){
+    if(L.noSpeak||!D){L.i++;return L.i>=L.ex.length?finish():renderEx()}
+    L.heard='';
+    h='<p class="ins">Saki skaļi angliski</p><div class="say">'+mascot('n',72)+'<div class="bubble">'+esc(it[0])+'<div style="font-size:16px;color:var(--soft);font-weight:700">'+esc(it[1])+' · <span style="color:var(--red)">'+esc(it[2])+'</span></div></div></div><button class="b3 blue mic" id="micb" aria-label="Runāt">'+I.mic+'</button><div class="heard" id="heard">Nospied mikrofonu un runā</div><button class="skip" data-act="nospeak">Šobrīd nevaru runāt</button>';
+    L.cur={check:()=>{const r=speakScore(it[0],L.heard);if(r>=0.6){st.spoke++}return{ok:r>=0.6}}};
+  }
+  b.innerHTML=h;
+}
+function speakScore(t,g){const A=norm(t).split(' ').filter(Boolean),B=new Set(norm(g).split(' '));return A.filter(w=>B.has(w)).length/A.length}
+function refreshBuild(){
+  const e=L.ex[L.i];
+  $('#ansl').innerHTML=L.picked.map((k,p)=>'<button class="b3 tile'+(p===L.picked.length-1&&L.addTile?' new':'')+'" data-back="'+p+'">'+esc(e.tiles[k])+'</button>').join('');
+  document.querySelectorAll('#bank .tile').forEach(t=>t.classList.toggle('used',L.picked.includes(+t.dataset.tile)));
+  $('#cta').disabled=!L.picked.length;
+}
+function check(){
+  const e=L.ex[L.i],it=e.it,r=L.cur.check();
+  L.phase='fb';$('#lbody').classList.add('locked');
+  const selB=document.querySelector('.opt.sel');
+  if(e.t==='choose'||e.t==='listen'){const ans=e.t==='choose'?it[0]:it[1];document.querySelectorAll('.opts .opt').forEach((b,k)=>{b.classList.remove('sel');if(e.opts[k]===ans)b.classList.add('right');else if(b===selB)b.classList.add('wrong')})}
+  if(e.t==='build'){const a=$('#ansl');if(a)a.classList.add(r.ok?'right':'wrong')}
+  if(r.ok){
+    L.ok++;L.combo++;L.maxCombo=Math.max(L.maxCombo,L.combo);st.bestCombo=Math.max(st.bestCombo||0,L.combo);SND.ok(L.combo);
+    if(L.combo>=3)streakMsg(L.combo);
+    if(L.combo%5===0){setTimeout(SND.combo,250);miniBurst()}st.seen[it[0]]=Math.min(5,(st.seen[it[0]]||0)+1);
+    if(st.mist[it[0]]){st.mist[it[0]]--;if(st.mist[it[0]]<=0)delete st.mist[it[0]]}
+    foot('ok','<h3><span class="fbm jump">'+mascot('happy',52)+'</span>'+rand(PRAISE)+(L.combo>=3?' <span class="cb">'+I.flame+L.combo+'</span>':'')+'</h3>'+(r.near?'<p>Uzmanies ar rakstību: <b>'+esc(it[0])+'</b></p>':'<p>'+esc(it[0])+' = '+esc(it[1])+'</p>'));
+    setCta('Turpināt',true,'okb');
+  }else{
+    L.bad++;L.combo=0;SND.bad();st.mist[it[0]]=(st.mist[it[0]]||0)+1;
+    if(!L.review){regen();st.hearts=Math.max(0,st.hearts-1);if(!st.heartsAt)st.heartsAt=Date.now()}
+    const copy=Object.assign({},e,{re:true});if(e.t==='speak'||e.t==='type')copy.t='choose';delete copy.opts;delete copy.tiles;
+    if(!copy.pool)copy.pool=L.items;
+    L.ex.push(copy);
+    foot('bad','<h3><span class="fbm wob">'+mascot('sad',52)+'</span>Pareizā atbilde:</h3><p><b>'+esc(it[0])+'</b> <button class="fspk" data-say="'+esc(it[0])+'" aria-label="Klausīties">'+I.spk.replace('<svg','<svg width="22" height="22"')+'</button><br>'+esc(it[1])+' · <span style="color:var(--red)">'+esc(it[2])+'</span></p>'+(e.t==='speak'&&L.heard?'<p style="font-size:16px">Es dzirdēju: „'+esc(L.heard.trim())+'”</p>':''));
+    setCta('Saprotu',true,'badb');
+  }
+  L.phase='fb';save();head(r.ok);
+}
+function next(){
+  if(!L.review&&st.hearts<=0){outOfHearts();return}
+  L.i++;if(L.i>=L.ex.length)finish();else renderEx();
+}
+function onCta(){
+  const e=L.ex[L.i];
+  if(L.phase==='fb'||e.t==='intro'||e.t==='match')return next();
+  if(L.cur)check();
+}
+function finish(){
+  const acc=Math.round(100*L.ok/Math.max(1,L.ok+L.bad));
+  let xp=L.review?8:10;if(L.bad===0&&!L.review){xp+=5;st.perfect++}
+  const cbonus=Math.min(10,Math.floor(L.maxCombo/5)*2);xp+=cbonus;
+  if(st.dbl>Date.now())xp*=2;
+  const before=st.days[today()]||0;
+  st.xp+=xp;st.days[today()]=before+xp;
+  const grew=bumpStreak();const amb=L.bad===0?10:5;st.amber+=amb;
+  if(L.key)st.done[L.key]=(st.done[L.key]||0)+1;
+  let heartMsg='';if(L.review&&st.hearts<5){st.hearts++;heartMsg='<p style="margin-top:12px;color:var(--bad)">'+I.heart+' Tu atguvi vienu sirsniņu!</p>'}
+  const goalHit=before<st.goal&&st.days[today()]>=st.goal;
+  const na=checkAch();save();lbPush();
+  const secs=Math.round((Date.now()-L.t0)/1000);
+  $('#lhead').innerHTML='';
+  $('#lbody').innerHTML='<div class="done">'+mascot('happy',140)+'<h2>'+(L.review?'Treniņš pabeigts!':L.bad===0?'Nodarbība bez kļūdām!':'Nodarbība pabeigta!')+'</h2><div class="trio">'+
+   '<div class="tc" style="--c:var(--amber)"><div class="h">Kopā XP</div><div class="v" data-count="'+xp+'">0</div></div>'+
+   '<div class="tc" style="--c:var(--ok)"><div class="h">Precizitāte</div><div class="v">'+acc+'%</div></div>'+
+   '<div class="tc" style="--c:var(--blue)"><div class="h">Laiks</div><div class="v">'+Math.floor(secs/60)+':'+pad(secs%60)+'</div></div></div>'+
+   (L.maxCombo>=3?'<div class="bonus">'+I.flame+' Labākais kombo: '+L.maxCombo+(cbonus?' · bonuss +'+cbonus+' XP':'')+'</div>':'')+'<p style="margin-top:16px">'+I.amber+' +'+amb+' dzintari'+(grew?' · '+'<span style="color:#f0791a">'+I.flame+' sērija: '+st.streak+(st.streak===1?' diena':' dienas')+'</span>':'')+'</p>'+heartMsg+
+   (goalHit?'<p style="margin-top:10px;color:var(--amberd)">Dienas mērķis sasniegts!</p>':'')+
+   (na.length?'<div class="newach">'+na.map(t=>'<div class="ach"><div class="md">'+I.star.replace('<svg','<svg width="28" height="28"')+'</div><div class="gt" style="text-align:left">Jauns sasniegums<small>'+esc(t)+'</small></div></div>').join('')+'</div>':'')+'</div>';
+  foot();setCta('Turpināt',true,'gold');L.phase='end';
+  SND.win();confetti();
+  const cv=document.querySelector('[data-count]');if(cv){const to=+cv.dataset.count,t0=performance.now();(function up(t){const k=Math.min(1,(t-t0)/900);cv.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(up)})(t0)}
+}
+function endLesson(){L=null;$('#lesson').hidden=true;document.body.classList.remove('inlesson');go('path')}
+function outOfHearts(){
+  modal(mascot('sad',100)+'<h2>Sirsniņas beigušās</h2><p>Nākamā sirsniņa atjaunosies pēc '+heartWait()+'. Atkārto kļūdas, lai atgūtu sirsniņu, vai atjauno tās veikalā.</p><button class="b3 gold" data-buy="refill" '+(st.amber<100?'disabled':'')+'>Pilnas sirsniņas: '+I.amber+' 100</button><button class="b3 blue" data-act="practice">Atkārtot kļūdas</button><button class="b3" data-act="leave">Iziet</button>');
+}
+function heartWait(){regen();if(st.hearts>=5)return'0 min';const ms=HEART_MS-(Date.now()-st.heartsAt);return Math.max(1,Math.ceil(ms/60000))+' min'}
+function startLesson(ui,li){
+  regen();if(st.hearts<=0){outOfHearts();return}
+  const u=UNITS[ui];startSession(u.l[li].i,{key:K(ui,li),ui,pool:u.l.flatMap(l=>l.i)});
+}
+function startPractice(){
+  let items=ALL.filter(it=>st.mist[it[0]]);
+  if(items.length<4)items=items.concat(shuf(ALL.filter(it=>st.seen[it[0]]&&!items.includes(it))).slice(0,6-items.length));
+  if(items.length<4){toast('Vispirms pabeidz dažas nodarbības.');return}
+  startSession(shuf(items).slice(0,6),{review:true,pool:ALL.filter(it=>st.seen[it[0]])});
+}
+
+/* ---------- teacher ---------- */
+let CHAT=[],busy=false;
+const SYS='Tu esi Zīlīte, pacietīgs un sirsnīgs angļu valodas skolotājs latviešu iesācējam (bieži 50+ gadus vecam), kurš angliski gandrīz nerunā. Atbildi TIKAI vienkāršā latviešu valodā, bez formatējuma zīmēm (bez *, #, ```). Kad iesaki angļu frāzi, raksti šādi:\nAngliski: ...\nIzruna: aptuvena izruna latviešu burtiem\nNozīme: īss paskaidrojums\nPēc tam vienu īsu padomu. Ne vairāk kā 110 vārdi. Ja jautājums nav par angļu valodu, laipni piedāvā palīdzēt ar angļu valodu.';
+async function ask(q){
+  if(!S||busy||!q.trim())return;
+  busy=true;CHAT.push({role:'user',content:q.trim()});st.asked++;checkAch();save();
+  VIEWS.teacher();
+  const ch=$('#chat'),el=document.createElement('div');el.className='msg ai';el.textContent='Zīlīte domā…';ch.appendChild(el);el.scrollIntoView({block:'end'});
+  const msgs=CHAT.map((m,i)=>i===0?{role:'user',content:SYS+'\n\nSkolēna jautājums: '+m.content}:m);
+  try{const r=await S(msgs,{modelTier:'quick',cache:false,onText:({text})=>{el.textContent=text}});el.textContent=r.text;CHAT.push({role:'assistant',content:r.text})}
+  catch(e){el.textContent=e&&e.code==='rate_limited'?'Zīlīte šobrīd ir aizņemta. Pamēģini pēc minūtes.':'Neizdevās saņemt atbildi. Pamēģini vēlreiz.';CHAT.pop()}
+  busy=false;
+}
+
+/* ---------- dictation routing ---------- */
+let micMode=null;
+function startMic(mode,btn){
+  if(!D)return;
+  if(micMode){D.stop().catch(()=>{});return}
+  micMode=mode;btn.classList.add('on');
+  if(mode==='speak'){L.heard='';$('#heard').textContent='Klausos…'}
+  D.start().catch(err=>{micMode=null;btn.classList.remove('on');if(mode==='speak')$('#heard').textContent=err&&err.code==='not_granted'?'Mikrofons nav atļauts. Spied „Šobrīd nevaru runāt”.':'Neizdevās ieslēgt mikrofonu.'});
+}
+
+/* ---------- onboarding ---------- */
+let ob={step:0,name:'',goal:20};
+function renderOnb(){
+  $('#nav').parentElement.hidden=true;
+  let h='<div class="onb">';
+  if(ob.step===0)h+=mascot('happy',150)+'<h1>Sveiki! Es esmu Zīlīte.</h1><p class="sub">Es palīdzēšu tev iemācīties angļu valodu. Pa mazam solītim katru dienu, viss latviski.</p><button class="b3 pri" style="width:100%" data-ob="1">Sākam!</button>';
+  if(ob.step===1)h+=mascot('n',110)+'<h1>Kā tevi sauc?</h1><input id="obn" maxlength="30" placeholder="Tavs vārds" value="'+esc(ob.name)+'"><button class="b3 pri" style="width:100%" data-ob="2">Turpināt</button>';
+  if(ob.step===2)h+=mascot('n',110)+'<h1>Cik daudz mācīties katru dienu?</h1><div class="opts">'+[[10,'Viegli','ap 5 min'],[20,'Parasti','ap 10 min'],[30,'Nopietni','ap 15 min'],[50,'Intensīvi','ap 25 min']].map(([g,t,m])=>'<button class="b3 opt '+(ob.goal===g?'sel':'')+'" data-obg="'+g+'"><span style="flex:1">'+t+'</span><span style="color:var(--soft);font-size:16px">'+m+' · '+g+' XP</span></button>').join('')+'</div><button class="b3 pri" style="width:100%" data-ob="3">Sākt mācīties</button>';
+  $('#view').innerHTML=h+'</div>';
+  if(ob.step===1)setTimeout(()=>{const i=$('#obn');if(i)i.focus()},50);
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  const d=t.dataset;
+  if(d.ob){if(ob.step===1)ob.name=($('#obn').value||'').trim();ob.step=+d.ob;SND.tap();if(ob.step===3){st.name=ob.name;st.goal=ob.goal;st.onboard=true;save();$('#nav').parentElement.hidden=false;go('path')}else renderOnb();return}
+  if(d.obg){ob.goal=+d.obg;renderOnb();return}
+  if(d.tab){closeModal();go(d.tab);return}
+  if(d.say){say(d.say);return}
+  if(d.slow){say(d.slow,true);return}
+  if(d.lesson){
+    const [ui,li]=d.lesson.split('-').map(Number),s=lessonState(ui,li);
+    if(s==='lock'){toast('Vispirms pabeidz iepriekšējās nodarbības.');return}
+    const u=UNITS[ui],l=u.l[li];
+    modal(mascot(s==='done'?'happy':'n',90)+'<h2>'+esc(l.t)+'</h2><p>'+esc(u.t)+' · '+l.i.length+' frāzes'+(st.done[K(ui,li)]?' · pabeigta '+st.done[K(ui,li)]+'×':'')+'</p><button class="b3 pri" data-start="'+d.lesson+'">'+(s==='done'?'Atkārtot (+10 XP)':'Sākt nodarbību (+10 XP)')+'</button><button class="b3" data-act="close">Vēlāk</button>');
+    return;
+  }
+  if(d.start){const [ui,li]=d.start.split('-').map(Number);startLesson(ui,li);return}
+  if(d.chest){
+    const ui=+d.chest,u=UNITS[ui];
+    if(st.chests[ui]){toast('Šī lāde jau ir atvērta.');return}
+    if(!u.l.every((l,li)=>st.done[K(ui,li)])){toast('Pabeidz visas šīs nodaļas nodarbības, lai atvērtu lādi.');return}
+    st.chests[ui]=1;st.amber+=30;save();SND.coin();confetti();renderTop();VIEWS.path();
+    modal(mascot('happy',100)+'<h2>Lāde atvērta!</h2><p>'+I.amber+' +30 dzintari</p><button class="b3 gold" data-act="close">Paldies!</button>');return;
+  }
+  if(d.guide){const u=UNITS[+d.guide];modal('<h2>'+esc(u.t)+'</h2><p>Vārdi un frāzes šajā nodaļā</p><div class="list">'+u.l.flatMap(l=>l.i).map(wordRow).join('')+'</div><button class="b3" data-act="close">Aizvērt</button>');return}
+  if(d.buy){
+    const cost={refill:100,freeze:50,dbl:80}[d.buy];
+    if(st.amber<cost){toast('Nepietiek dzintaru.');return}
+    st.amber-=cost;
+    if(d.buy==='refill'){st.hearts=5;st.heartsAt=0}
+    if(d.buy==='freeze')st.freeze=Math.min(2,st.freeze+1);
+    if(d.buy==='dbl')st.dbl=Date.now()+15*60*1000;
+    save();SND.coin();renderTop();toast('Nopirkts!');
+    if(L&&d.buy==='refill'){closeModal();head();L.i++;if(L.i>=L.ex.length)finish();else renderEx();return}
+    closeModal();if(tab==='shop')VIEWS.shop();return;
+  }
+  if(d.goal){st.goal=+d.goal;save();VIEWS.profile();return}
+  if(d.chip){ask(d.chip);return}
+  if(d.opt!==undefined&&L){L.sel=+d.opt;document.querySelectorAll('.opt').forEach(b=>b.classList.toggle('sel',b===t));$('#cta').disabled=false;SND.tap();return}
+  if(d.tile!==undefined&&L){const k=+d.tile;if(!L.picked.includes(k)){L.picked.push(k);L.addTile=true;SND.tap();refreshBuild()}return}
+  if(d.back!==undefined&&L){L.picked.splice(+d.back,1);L.addTile=false;SND.tap();refreshBuild();return}
+  if(d.m&&L){
+    const e=L.ex[L.i],side=d.m[0],k=+d.m.slice(1);
+    if(!L.m.sel||L.m.sel.side===side){document.querySelectorAll('.match .opt').forEach(b=>b.classList.remove('sel'));t.classList.add('sel');L.m.sel={side,k,el:t};const x=side==='L'?e.L[k]:null;if(x)say(x[0]);return}
+    const a=L.m.sel,itA=a.side==='L'?e.L[a.k]:e.R[a.k],itB=side==='L'?e.L[k]:e.R[k];
+    a.el.classList.remove('sel');L.m.sel=null;
+    if(itA===itB){a.el.classList.add('gone');t.classList.add('gone');a.el.classList.add('popa');t.classList.add('popa');SND.ok(L.m.done+1);if(side==='L')say(itB[0]);if(++L.m.done===e.L.length){L.ok++;L.combo++;L.maxCombo=Math.max(L.maxCombo,L.combo);L.phase='fb';head(true);if(L.combo>=3)streakMsg(L.combo);itA&&e.its.forEach(it=>{st.seen[it[0]]=Math.min(5,(st.seen[it[0]]||0)+1)});foot('ok','<h3><span class="fbm jump">'+mascot('happy',52)+'</span>Visi pāri atrasti!</h3>');setCta('Turpināt',true,'okb')}}
+    else{SND.bad();L.combo=0;head();[a.el,t].forEach(b=>{b.classList.add('wr');setTimeout(()=>b.classList.remove('wr'),400)})}
+    return;
+  }
+  if(t.id==='micb'){startMic('speak',t);return}
+  if(t.id==='qmic'){startMic('ask',t);return}
+  if(t.id==='qsend'){const q=$('#q');ask(q.value);return}
+  if(t.id==='cta'){if(L&&L.phase==='end')endLesson();else if(L)onCta();return}
+  switch(d.act){
+    case 'close':closeModal();break;
+    case 'quit':modal(mascot('sad',90)+'<h2>Vai tiešām iziet?</h2><p>Šīs nodarbības progress netiks saglabāts.</p><button class="b3 pri" data-act="close">Turpināt mācīties</button><button class="b3" data-act="leave" style="color:var(--bad)">Iziet</button>');break;
+    case 'leave':closeModal();endLesson();break;
+    case 'practice':closeModal();if(L){L=null;$('#lesson').hidden=true;document.body.classList.remove('inlesson')}startPractice();break;
+    case 'nospeak':L.noSpeak=true;L.ex=L.ex.filter((x,i)=>i<=L.i||x.t!=='speak');L.i++;if(L.i>=L.ex.length)finish();else renderEx();break;
+    case 'heartinfo':regen();modal('<div style="color:var(--bad)">'+I.heart.replace('class="ico"','width="64" height="64"')+'</div><h2>'+st.hearts+' no 5 sirsniņām</h2><p>'+(st.hearts>=5?'Visas sirsniņas ir pilnas. Par katru kļūdu nodarbībā zaudē vienu.':'Nākamā sirsniņa pēc '+heartWait()+'. Katra sirsniņa atjaunojas 30 minūtēs.')+'</p>'+(st.hearts<5?'<button class="b3 gold" data-buy="refill" '+(st.amber<100?'disabled':'')+'>Pilnas sirsniņas: '+I.amber+' 100</button><button class="b3 blue" data-act="practice">Atkārtot kļūdas (+1 sirsniņa)</button>':'')+'<button class="b3" data-act="close">Labi</button>');break;
+    case 'streakinfo':modal('<div style="color:#f0791a">'+I.flame.replace('class="ico"','width="72" height="72"')+'</div><h2>'+st.streak+(st.streak===1?' diena':' dienas')+' pēc kārtas</h2><p>'+(st.last===today()?'Šodien jau mācījies. Lieliski!':'Pabeidz vienu nodarbību šodien, lai turpinātu sēriju.')+' Sērijas sargi: '+st.freeze+'.</p><button class="b3 pri" data-act="close">'+rand(CHEER)+'</button>');break;
+    case 'sound':st.sound=!st.sound;save();VIEWS.profile();break;
+    case 'rename':modal('<h2>Tavs vārds</h2><div class="onb" style="padding:0"><input id="rn" maxlength="30" value="'+esc(st.name)+'"></div><button class="b3 pri" data-act="saveName">Saglabāt</button><button class="b3" data-act="close">Atcelt</button>');break;
+    case 'saveName':st.name=($('#rn').value||'').trim();save();closeModal();lbPush();VIEWS[tab]();break;
+    case 'reset':modal(mascot('sad',90)+'<h2>Dzēst visu progresu?</h2><p>XP, sērija, sasniegumi un iemācītie vārdi tiks izdzēsti no šīs ierīces. To nevar atsaukt.</p><button class="b3 badb" data-act="doReset">Jā, dzēst</button><button class="b3" data-act="close">Atcelt</button>');break;
+    case 'doReset':st=Object.assign({},DEF,{onboard:true,name:st.name,goal:st.goal});save();closeModal();go('path');break;
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(!L||$('#lesson').hidden||!$('#modal').hidden)return;
+  if(e.key==='Enter'&&!e.shiftKey&&!$('#cta').disabled){e.preventDefault();$('#cta').click();return}
+  if(L.phase==='ans'&&/^[1-4]$/.test(e.key)&&document.activeElement.tagName!=='TEXTAREA'){const b=document.querySelector('[data-opt="'+(+e.key-1)+'"]');if(b)b.click()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='tin'&&L)$('#cta').disabled=!e.target.value.trim()});
+document.addEventListener('keydown',e=>{if(e.target.id==='q'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask(e.target.value)}});
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&!L)closeModal()});
+
+/* ---------- start ---------- */
+regen();checkStreak();save();renderNav();renderTop();
+if(st.onboard)go('path');else renderOnb();
+setInterval(renderTop,60000);
+const use=n=>(window.claude&&typeof window.claude.use==='function')?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+use('tts').then(x=>{T=x});
+use('sample').then(x=>{S=x;if(tab==='teacher'&&!L)VIEWS.teacher()});
+use('dictation').then(x=>{
+  D=x;if(!D)return;
+  D.onPartial(({text})=>{if(micMode==='speak'){const h=$('#heard');if(h)h.textContent=(L.heard+' '+text).trim()}});
+  D.onFinal(({text})=>{if(micMode==='speak'&&L){L.heard+=' '+text;const h=$('#heard');if(h)h.textContent=L.heard.trim()}else if(micMode==='ask'){const q=$('#q');if(q)q.value=(q.value?q.value+' ':'')+text}});
+  D.onState(({state})=>{if(state!=='idle')return;const mode=micMode;micMode=null;
+    if(mode==='speak'&&L){const b=$('#micb');if(b)b.classList.remove('on');$('#cta').disabled=!L.heard.trim();if(!L.heard.trim())$('#heard').textContent='Neko nedzirdēju. Pamēģini vēlreiz.'}
+    if(mode==='ask'){const b=$('#qmic');if(b)b.classList.remove('on')}});
+  if(tab==='teacher'&&!L)VIEWS.teacher();
+});
+}
+</script>
+</body>
+</html>
