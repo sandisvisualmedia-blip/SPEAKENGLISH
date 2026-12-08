@@ -13,15 +13,17 @@ Ja kāds punkts ir ❌, lietotāju lietotne paliek iepriekšējā, strādājoš�
 5. iPhone ikona un manifest pieslēgti
 6. Testa āķis ievietojams
 7. Saturs: visas frāzes pilnas, bez dublikātiem, ≥4 katrā nodarbībā
-8. Iepazīšanās ekrāns un vārda ievade strādā
-9. Nepareiza atbilde: −1 sirsniņa, sarkanais panelis, jautājums atkārtojas
-10. Sirsniņas beidzas → parādās „Sirsniņas beigušās” logs
-11. **Visas nodarbības izspēlējamas līdz beigām** (katrs uzdevumu veids, katra frāze)
-12. XP, dzintari un progress saglabājas
-13. Progress paliek pēc lapas pārlādes
-14. Visas cilnes atveras (Mācīties, Vārdi, Līga, Skolotājs, Veikals, Profils)
-15. Vecais lietotāja progress ielādējas un nepazūd
-16. Nekas neiziet ārpus ekrāna uz maza telefona (360px)
+8. Sarunas: visas rindas un atbilžu varianti pilni
+9. Izruna: th un w vārdiem ir pareizā atzīme (nevis „ze”, „s”, „v”)
+10. Iepazīšanās ekrāns un vārda ievade strādā
+11. Nepareiza atbilde: −1 sirsniņa, sarkanais panelis, jautājums atkārtojas
+12. Sirsniņas beidzas → parādās „Sirsniņas beigušās” logs
+13. **Visas nodarbības izspēlējamas līdz beigām** (katrs uzdevumu veids, katra frāze)
+14. XP, dzintari un progress saglabājas
+15. Progress paliek pēc lapas pārlādes
+16. Visas cilnes atveras (Mācīties, Vārdi, Līga, Skolotājs, Veikals, Profils)
+17. Vecais lietotāja progress ielādējas un nepazūd
+18. Nekas neiziet ārpus ekrāna uz maza telefona (360px)
 
 Palaist lokāli: `pip install playwright && python -m playwright install chromium && python3 dev/check.py`
 

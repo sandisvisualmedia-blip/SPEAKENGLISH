@@ -254,6 +254,41 @@ body{background:radial-gradient(1200px 380px at 50% -120px,color-mix(in srgb,var
 .ach .md{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--amber);color:#5a3a00;flex:none}
 .ach.lockd .md{background:var(--lock);color:var(--soft)}.ach.lockd .gt{opacity:.6}
 .ach .gt{flex:1}.ach small{display:block;color:var(--soft);font-size:15px}
+.chatl{display:flex;flex-direction:column;gap:14px;padding:4px 0 16px}
+.dm{display:flex;gap:10px;align-items:flex-end;animation:popin .3s both}
+.dm.me{flex-direction:row-reverse}
+.npcav{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:20px;flex:none;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.db{max-width:82%;padding:12px 16px;border-radius:20px;border:2px solid var(--line);background:var(--bg);font-size:20px;font-weight:800;line-height:1.3;box-shadow:0 10px 22px -16px rgba(0,0,0,.3)}
+.dm.npc .db{border-bottom-left-radius:6px}.dm.me .db{border-bottom-right-radius:6px;background:var(--okbg);border-color:var(--ok);color:var(--okd)}
+.db small{display:block;font-size:15px;color:var(--soft);font-weight:700;margin-top:4px}
+.db .dact{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.db .dact button{background:none;border:2px solid var(--line);border-radius:12px;min-height:40px;padding:2px 12px;font-size:15px;font-weight:800;color:var(--blue);display:inline-flex;align-items:center;gap:6px}
+.db .dact svg{width:18px;height:18px}
+.dhide{filter:blur(6px);user-select:none}
+.dopts{display:grid;gap:10px;width:100%}
+.dopt{text-align:left;font-size:19px;min-height:58px;width:100%}
+.dopt small{display:block;font-size:14px;color:var(--soft);font-weight:700}
+.dopt.wrong{border-color:var(--bad)!important;background:var(--badbg)!important;animation:shake .35s}
+.dask{font-size:16px;color:var(--soft);margin-bottom:8px;width:100%}
+.dspeak{display:flex;align-items:center;gap:14px;width:100%}
+.dspeak .mic{width:76px;height:76px;margin:0}.dspeak .mic svg{width:36px;height:36px}
+.dspeak .gt{flex:1}
+.dnode{border-radius:24px!important}
+.srs{display:flex;align-items:center;gap:12px;margin-top:12px;width:100%;text-align:left}
+.srs .qi{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--blue) 18%,var(--bg));color:var(--blue);flex:none}
+.srs .qi svg{width:28px;height:28px}
+.srs .gt{flex:1}
+.snd{color:var(--blue);text-decoration:underline wavy;text-underline-offset:4px;cursor:pointer;font-weight:900}
+.sndlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px;margin-top:10px}
+.sndb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:74px;padding:10px 14px}
+.sndb b{font-size:22px;color:var(--blue)}.sndb small{color:var(--soft);font-size:14px;font-weight:700}
+.sndb.done b::after{content:" ✓";color:var(--ok)}
+.tipcard{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-top:6px}
+.tipcard .no{color:var(--bad);font-weight:800;margin-top:8px}
+.tipcard .ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tipcard .ex button{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:4px 14px;font-size:18px}
+.tipcard .ex svg{width:20px;height:20px;color:var(--blue)}
+.mouth{font-size:17px;line-height:1.5;margin-top:6px}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px;margin-top:8px}
 .badge{text-align:center;padding:14px 10px;border:2px solid var(--line);border-radius:18px;background:var(--card)}
 .badge .md{width:64px;height:64px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;color:#fff;background:conic-gradient(from 200deg,#f5c518,#f2a81d,#e07b12,#f5c518);box-shadow:inset 0 -5px 0 rgba(0,0,0,.15),0 8px 16px -8px #e07b12}
@@ -308,39 +343,178 @@ const LB_URL='',LB_KEY='';
 /* ---------- content: [english, latvian, pronunciation in Latvian letters] ---------- */
 const UNITS=[
  {t:'Pamati',d:'Sveicieni un iepazīšanās',c:'#b8323c',l:[
-  {t:'Sveiki!',i:[['Hello','Sveiki','Helou'],['Good morning','Labrīt','Gud mōning'],['Good evening','Labvakar','Gud īvning'],['Goodbye','Uz redzēšanos','Gudbai'],['Thank you','Paldies','Senk jū'],['Please','Lūdzu','Plīz']]},
-  {t:'Iepazīšanās',i:[['My name is Anna','Mani sauc Anna','Mai neim iz Ana'],['What is your name?','Kā jūs sauc?','Vot iz jor neim?'],['Nice to meet you','Prieks iepazīties','Nais tu mīt jū'],['I am from Latvia','Es esmu no Latvijas','Ai em from Latvija'],['How are you?','Kā jums iet?','Hau ā jū?'],['I am fine','Man iet labi','Ai em fain']]},
+  {t:'Sveiki!',i:[['Hello','Sveiki','Helou'],['Good morning','Labrīt','Gud mōning'],['Good evening','Labvakar','Gud īvning'],['Goodbye','Uz redzēšanos','Gudbai'],['Thank you','Paldies','{th}{ae}nk jū'],['Please','Lūdzu','Plīz']]},
+  {t:'Iepazīšanās',i:[['My name is Anna','Mani sauc Anna','Mai neim iz Ana'],['What is your name?','Kā jūs sauc?','{w}ot iz jor neim?'],['Nice to meet you','Prieks iepazīties','Nais tu mīt jū'],['I am from Latvia','Es esmu no Latvijas','Ai em from Latvija'],['How are you?','Kā jums iet?','Hau ā jū?'],['I am fine','Man iet labi','Ai em fain']]},
   {t:'Jā un nē',i:[['Yes','Jā','Jes'],['No','Nē','Nou'],['Sorry','Atvainojiet','Sori'],['I do not understand','Es nesaprotu','Ai du not anderstend'],['Please speak slowly','Lūdzu, runājiet lēnāk','Plīz spīk slouli'],['Do you speak Latvian?','Vai jūs runājat latviski?','Du jū spīk latvian?']]}]},
  {t:'Ģimene',d:'Tuvinieki un mīļi vārdi',c:'#7b55d0',l:[
-  {t:'Ģimene',i:[['Mother','Mamma','Madə'],['Father','Tētis','Fādə'],['Son','Dēls','San'],['Daughter','Meita','Dōtə'],['Grandson','Mazdēls','Grendsan'],['Granddaughter','Mazmeita','Grenddōtə']]},
-  {t:'Mīļi vārdi',i:[['I love you','Es tevi mīlu','Ai lav jū'],['I miss you','Man tevis pietrūkst','Ai mis jū'],['How was school?','Kā gāja skolā?','Hau voz skūl?'],['Happy birthday','Daudz laimes dzimšanas dienā','Hepi bērsdei'],['See you soon','Drīz tiksimies','Sī jū sūn'],['Good night','Ar labu nakti','Gud nait']]},
-  {t:'Pa telefonu',i:[['Can you hear me?','Vai tu mani dzirdi?','Ken jū hīr mī?'],['Where are you?','Kur tu esi?','Veə ā jū?'],['I am at home','Es esmu mājās','Ai em et houm'],['Call me','Piezvani man','Kōl mī'],['I will call you tomorrow','Es tev piezvanīšu rīt','Ai vil kōl jū təmorou'],['I am happy','Es priecājos','Ai em hepi']]}]},
+  {t:'Ģimene',i:[['Mother','Mamma','Ma{dh}ə'],['Father','Tētis','Fā{dh}ə'],['Son','Dēls','San'],['Daughter','Meita','Dōtə'],['Grandson','Mazdēls','Gr{ae}ndsan'],['Granddaughter','Mazmeita','Gr{ae}nddōtə']]},
+  {t:'Mīļi vārdi',i:[['I love you','Es tevi mīlu','Ai lav jū'],['I miss you','Man tevis pietrūkst','Ai mis jū'],['How was school?','Kā gāja skolā?','Hau {w}oz skūl?'],['Happy birthday','Daudz laimes dzimšanas dienā','H{ae}pi bēr{th}dei'],['See you soon','Drīz tiksimies','Sī jū sūn'],['Good night','Ar labu nakti','Gud nait']]},
+  {t:'Pa telefonu',i:[['Can you hear me?','Vai tu mani dzirdi?','K{ae}n jū hīə mī?'],['Where are you?','Kur tu esi?','{w}eə ā jū?'],['I am at home','Es esmu mājās','Ai em et houm'],['Call me','Piezvani man','Kōl mī'],['I will call you tomorrow','Es tev piezvanīšu rīt','Ai {w}il kōl jū təmorou'],['I am happy','Es priecājos','Ai em h{ae}pi']]}]},
  {t:'Kafejnīcā',d:'Ēdiens un dzērieni',c:'#d9731a',l:[
-  {t:'Dzērieni',i:[['Coffee','Kafija','Kofi'],['Tea','Tēja','Tī'],['Water','Ūdens','Vōtə'],['Milk','Piens','Milk'],['Bread','Maize','Bred'],['Sugar','Cukurs','Šugə']]},
-  {t:'Pasūtīšana',i:[['One coffee please','Vienu kafiju, lūdzu','Van kofi plīz'],['I would like tea','Es vēlētos tēju','Ai vud laik tī'],['Without sugar','Bez cukura','Vizaut šugə'],['The bill please','Rēķinu, lūdzu','Də bil plīz'],['It is delicious','Tas ir garšīgi','It iz dilišəs'],['Is this seat free?','Vai šī vieta ir brīva?','Iz dis sīt frī?']]}]},
+  {t:'Dzērieni',i:[['Coffee','Kafija','Kofi'],['Tea','Tēja','Tī'],['Water','Ūdens','{w}ōtə'],['Milk','Piens','Milk'],['Bread','Maize','Bred'],['Sugar','Cukurs','Šugə']]},
+  {t:'Pasūtīšana',i:[['One coffee please','Vienu kafiju, lūdzu','Van kofi plīz'],['I would like tea','Es vēlētos tēju','Ai {w}ud laik tī'],['Without sugar','Bez cukura','{w}i{dh}aut šugə'],['The bill please','Rēķinu, lūdzu','{dh}ə bil plīz'],['It is delicious','Tas ir garšīgi','It iz dilišəs'],['Is this seat free?','Vai šī vieta ir brīva?','Iz {dh}is sīt frī?']]}]},
  {t:'Veikalā',d:'Skaitļi un iepirkšanās',c:'#11867f',l:[
-  {t:'Skaitļi',i:[['One','Viens','Van'],['Two','Divi','Tū'],['Three','Trīs','Srī'],['Four','Četri','Fō'],['Five','Pieci','Faiv'],['Ten','Desmit','Ten']]},
-  {t:'Iepirkšanās',i:[['How much is this?','Cik tas maksā?','Hau mač iz dis?'],['Can I pay by card?','Vai varu maksāt ar karti?','Ken ai pei bai kārd?'],['I am just looking','Es tikai skatos','Ai em džast lukin'],['It is too expensive','Tas ir pārāk dārgi','It iz tū ikspensiv'],['Do you have a bag?','Vai jums ir maisiņš?','Du jū hev e beg?'],['That is all thank you','Tas ir viss, paldies','Det iz ōl senk jū']]}]},
+  {t:'Skaitļi',i:[['One','Viens','{w}an'],['Two','Divi','Tū'],['Three','Trīs','{th}rī'],['Four','Četri','Fō'],['Five','Pieci','Faiv'],['Ten','Desmit','Ten']]},
+  {t:'Iepirkšanās',i:[['How much is this?','Cik tas maksā?','Hau mač iz {dh}is?'],['Can I pay by card?','Vai varu maksāt ar karti?','K{ae}n ai pei bai kārd?'],['I am just looking','Es tikai skatos','Ai em džast lukin'],['It is too expensive','Tas ir pārāk dārgi','It iz tū ikspensiv'],['Do you have a bag?','Vai jums ir maisiņš?','Du jū h{ae}v e b{ae}g?'],['That is all thank you','Tas ir viss, paldies','{dh}{ae}t iz ōl {th}{ae}nk jū']]}]},
  {t:'Pie ārsta',d:'Veselība un palīdzība',c:'#d0416a',l:[
-  {t:'Ķermenis',i:[['Head','Galva','Hed'],['Back','Mugura','Bek'],['Stomach','Vēders','Stamək'],['Tooth','Zobs','Tūs'],['Hand','Roka','Hend'],['Leg','Kāja','Leg']]},
-  {t:'Pie ārsta',i:[['I need a doctor','Man vajag ārstu','Ai nīd e doktə'],['My back hurts','Man sāp mugura','Mai bek hērts'],['I have a headache','Man sāp galva','Ai hev e hedeik'],['I feel bad','Es jūtos slikti','Ai fīl bed'],['Where is the pharmacy?','Kur ir aptieka?','Veə iz də fāməsi?'],['Call an ambulance','Izsauciet ātro palīdzību','Kōl en embjuləns']]}]},
+  {t:'Ķermenis',i:[['Head','Galva','Hed'],['Back','Mugura','B{ae}k'],['Stomach','Vēders','Stamək'],['Tooth','Zobs','Tū{th}'],['Hand','Roka','H{ae}nd'],['Leg','Kāja','Leg']]},
+  {t:'Pie ārsta',i:[['I need a doctor','Man vajag ārstu','Ai nīd e doktə'],['My back hurts','Man sāp mugura','Mai b{ae}k hērts'],['I have a headache','Man sāp galva','Ai h{ae}v e hedeik'],['I feel bad','Es jūtos slikti','Ai fīl b{ae}d'],['Where is the pharmacy?','Kur ir aptieka?','{w}eə iz {dh}ə fāməsi?'],['Call an ambulance','Izsauciet ātro palīdzību','Kōl en embjuləns']]}]},
  {t:'Ceļojumā',d:'Lidosta, vilciens, viesnīca',c:'#2f7de1',l:[
   {t:'Ceļš',i:[['Airport','Lidosta','Eəpōt'],['Ticket','Biļete','Tiket'],['Passport','Pase','Pāspōt'],['Train','Vilciens','Trein'],['Bus','Autobuss','Bas'],['Hotel','Viesnīca','Houtel']]},
-  {t:'Lidostā',i:[['Where is the toilet?','Kur ir tualete?','Veə iz də toilet?'],['Where is gate five?','Kur ir piektā izeja?','Veə iz geit faiv?'],['Here is my passport','Lūk, mana pase','Hīə iz mai pāspōt'],['My flight is delayed','Mans reiss kavējas','Mai flait iz dileid'],['I lost my luggage','Es pazaudēju bagāžu','Ai lost mai lagidž'],['Where is the bus stop?','Kur ir autobusa pietura?','Veə iz də bas stop?']]}]},
+  {t:'Lidostā',i:[['Where is the toilet?','Kur ir tualete?','{w}eə iz {dh}ə toilet?'],['Where is gate five?','Kur ir piektā izeja?','{w}eə iz geit faiv?'],['Here is my passport','Lūk, mana pase','Hīə iz mai pāspōt'],['My flight is delayed','Mans reiss kavējas','Mai flait iz dileid'],['I lost my luggage','Es pazaudēju bagāžu','Ai lost mai lagidž'],['Where is the bus stop?','Kur ir autobusa pietura?','{w}eə iz {dh}ə bas stop?']]}]},
  {t:'Mājās',d:'Māja un ikdiena',c:'#8a5a2b',l:[
-  {t:'Māja',i:[['House','Māja','Haus'],['Kitchen','Virtuve','Kičin'],['Bedroom','Guļamistaba','Bedrūm'],['Door','Durvis','Dō'],['Window','Logs','Vindou'],['Table','Galds','Teibl']]},
-  {t:'Ikdiena',i:[['I wake up early','Es ceļos agri','Ai veik ap ērli'],['I drink coffee','Es dzeru kafiju','Ai drink kofi'],['I watch TV','Es skatos televizoru','Ai voč tī vī'],['I cook dinner','Es gatavoju vakariņas','Ai kuk dinə'],['I clean the house','Es uzkopju māju','Ai klīn də haus'],['I go to bed','Es eju gulēt','Ai gou tu bed']]}]},
+  {t:'Māja',i:[['House','Māja','Haus'],['Kitchen','Virtuve','Kičin'],['Bedroom','Guļamistaba','Bedrūm'],['Door','Durvis','Dō'],['Window','Logs','{w}indou'],['Table','Galds','Teibl']]},
+  {t:'Ikdiena',i:[['I wake up early','Es ceļos agri','Ai {w}eik ap ērli'],['I drink coffee','Es dzeru kafiju','Ai drink kofi'],['I watch TV','Es skatos televizoru','Ai {w}oč tī vī'],['I cook dinner','Es gatavoju vakariņas','Ai kuk dinə'],['I clean the house','Es uzkopju māju','Ai klīn {dh}ə haus'],['I go to bed','Es eju gulēt','Ai gou tu bed']]}]},
  {t:'Laiks',d:'Dienas un pulkstenis',c:'#5363c4',l:[
-  {t:'Nedēļas dienas',i:[['Monday','Pirmdiena','Mandei'],['Tuesday','Otrdiena','Tjūzdei'],['Wednesday','Trešdiena','Venzdei'],['Thursday','Ceturtdiena','Sērzdei'],['Friday','Piektdiena','Fraidei'],['Saturday','Sestdiena','Setədei'],['Sunday','Svētdiena','Sandei']]},
-  {t:'Cik pulkstenis?',i:[['What time is it?','Cik ir pulkstenis?','Vot taim iz it?'],['Today','Šodien','Tədei'],['Tomorrow','Rīt','Təmorou'],['Yesterday','Vakar','Jestədei'],['In the morning','No rīta','In də mōning'],['See you on Monday','Tiksimies pirmdien','Sī jū on Mandei']]}]},
+  {t:'Nedēļas dienas',i:[['Monday','Pirmdiena','Mandei'],['Tuesday','Otrdiena','Tjūzdei'],['Wednesday','Trešdiena','{w}enzdei'],['Thursday','Ceturtdiena','{th}ērzdei'],['Friday','Piektdiena','Fraidei'],['Saturday','Sestdiena','Setədei'],['Sunday','Svētdiena','Sandei']]},
+  {t:'Cik pulkstenis?',i:[['What time is it?','Cik ir pulkstenis?','{w}ot taim iz it?'],['Today','Šodien','Tədei'],['Tomorrow','Rīt','Təmorou'],['Yesterday','Vakar','Jestədei'],['In the morning','No rīta','In {dh}ə mōning'],['See you on Monday','Tiksimies pirmdien','Sī jū on Mandei']]}]},
  {t:'Laikapstākļi',d:'Auksti, silti, līst',c:'#2a8bb0',l:[
-  {t:'Kāds laiks?',i:[['It is cold','Ir auksti','It iz kould'],['It is warm','Ir silti','It iz vōm'],['It is raining','Līst lietus','It iz reinin'],['It is snowing','Snieg','It iz snouin'],['Sun','Saule','San'],['Wind','Vējš','Vind']]}]},
+  {t:'Kāds laiks?',i:[['It is cold','Ir auksti','It iz kould'],['It is warm','Ir silti','It iz {w}ōm'],['It is raining','Līst lietus','It iz reinin'],['It is snowing','Snieg','It iz snouin'],['Sun','Saule','San'],['Wind','Vējš','{w}ind']]}]},
  {t:'Pilsētā',d:'Ceļa jautāšana un vietas',c:'#9b2d6f',l:[
-  {t:'Kur ir…?',i:[['Where is the station?','Kur ir stacija?','Veə iz də steišən?'],['Turn left','Pagriezieties pa kreisi','Tērn left'],['Turn right','Pagriezieties pa labi','Tērn rait'],['Go straight','Ejiet taisni','Gou streit'],['Is it far?','Vai tas ir tālu?','Iz it fā?'],['It is near','Tas ir tuvu','It iz nīə']]},
-  {t:'Vietas',i:[['Bank','Banka','Benk'],['Post office','Pasts','Poust ofis'],['Shop','Veikals','Šop'],['Church','Baznīca','Čērč'],['Park','Parks','Pāk'],['Hospital','Slimnīca','Hospitəl']]}]},
+  {t:'Kur ir…?',i:[['Where is the station?','Kur ir stacija?','{w}eə iz {dh}ə steišən?'],['Turn left','Pagriezieties pa kreisi','Tērn left'],['Turn right','Pagriezieties pa labi','Tērn rait'],['Go straight','Ejiet taisni','Gou streit'],['Is it far?','Vai tas ir tālu?','Iz it fā?'],['It is near','Tas ir tuvu','It iz nīə']]},
+  {t:'Vietas',i:[['Bank','Banka','B{ae}nk'],['Post office','Pasts','Poust ofis'],['Shop','Veikals','Šop'],['Church','Baznīca','Čērč'],['Park','Parks','Pāk'],['Hospital','Slimnīca','Hospitəl']]}]},
  {t:'Saruna',d:'Parunāties ar kaimiņu',c:'#a0522d',l:[
-  {t:'Mazā saruna',i:[['Nice weather today','Šodien jauks laiks','Nais vezə tədei'],['I like it here','Man šeit patīk','Ai laik it hīə'],['What do you do?','Ar ko jūs nodarbojaties?','Vot du jū du?'],['I am retired','Esmu pensijā','Ai em ritaiəd'],['I have two grandchildren','Man ir divi mazbērni','Ai hev tū grenčildrən'],['Have a nice day','Jauku dienu','Hev e nais dei']]}]}
+  {t:'Mazā saruna',i:[['Nice weather today','Šodien jauks laiks','Nais {w}e{dh}ə tədei'],['I like it here','Man šeit patīk','Ai laik it hīə'],['What do you do?','Ar ko jūs nodarbojaties?','{w}ot du jū du?'],['I am retired','Esmu pensijā','Ai em ritaiəd'],['I have two grandchildren','Man ir divi mazbērni','Ai h{ae}v tū gr{ae}nčildrən'],['Have a nice day','Jauku dienu','H{ae}v e nais dei']]}]}
 ];
+/* Sarunas: ['n', angliski, latviski] = tēls runā; ['m', [atbilde, tulkojums], [[nepareizā, tulk.], [nepareizā, tulk.]]] = tu atbildi */
+const DLG=[
+ {u:0,t:'Jaunā kaimiņiene',npc:'Sāra',c:'#d0416a',l:[
+  ['n','Hello! My name is Sarah.','Sveiki! Mani sauc Sāra.'],
+  ['m',['Hello! Nice to meet you.','Sveiki! Prieks iepazīties.'],[['Good night!','Ar labu nakti!'],['How much is this?','Cik tas maksā?']]],
+  ['n','Nice to meet you too. What is your name?','Arī man prieks. Kā jūs sauc?'],
+  ['m',['My name is Anna.','Mani sauc Anna.'],[['I am fine.','Man iet labi.'],['I lost my luggage.','Es pazaudēju bagāžu.']]],
+  ['n','Where are you from?','No kurienes jūs esat?'],
+  ['m',['I am from Latvia.','Es esmu no Latvijas.'],[['I am at home.','Es esmu mājās.'],['Turn left.','Pagriezieties pa kreisi.']]],
+  ['n','How are you today?','Kā jums šodien iet?'],
+  ['m',['I am fine, thank you.','Man iet labi, paldies.'],[['Is it far?','Vai tas ir tālu?'],['Call me.','Piezvani man.']]],
+  ['n','Goodbye! See you soon.','Uz redzēšanos! Drīz tiksimies.'],
+  ['m',['Goodbye!','Uz redzēšanos!'],[['Good morning!','Labrīt!'],['Please speak slowly.','Lūdzu, runājiet lēnāk.']]]]},
+ {u:1,t:'Video zvans mazdēlam',npc:'Toms',c:'#2f7de1',l:[
+  ['n','Hi Grandma! Can you hear me?','Čau, vecmāmiņ! Vai tu mani dzirdi?'],
+  ['m',['Yes, I can hear you.','Jā, es tevi dzirdu.'],[['No, thank you.','Nē, paldies.'],['It is raining.','Līst lietus.']]],
+  ['n','I miss you!','Man tevis pietrūkst!'],
+  ['m',['I miss you too. I love you.','Man arī tevis pietrūkst. Es tevi mīlu.'],[['Where is the toilet?','Kur ir tualete?'],['I am retired.','Esmu pensijā.']]],
+  ['n','I had a test at school today.','Šodien skolā man bija kontroldarbs.'],
+  ['m',['How was school?','Kā gāja skolā?'],[['How much is this?','Cik tas maksā?'],['Turn right.','Pagriezieties pa labi.']]],
+  ['n','It was good! I am happy.','Bija labi! Es esmu priecīgs.'],
+  ['m',['I will call you tomorrow.','Es tev piezvanīšu rīt.'],[['My back hurts.','Man sāp mugura.'],['Here is my passport.','Lūk, mana pase.']]],
+  ['n','OK! Good night, Grandma!','Labi! Ar labu nakti, vecmāmiņ!'],
+  ['m',['Good night!','Ar labu nakti!'],[['Good morning!','Labrīt!'],['Happy birthday!','Daudz laimes dzimšanas dienā!']]]]},
+ {u:2,t:'Kafejnīcā',npc:'Viesmīlis',c:'#d9731a',l:[
+  ['n','Good morning! What would you like?','Labrīt! Ko jūs vēlētos?'],
+  ['m',['One coffee, please.','Vienu kafiju, lūdzu.'],[['I need a doctor.','Man vajag ārstu.'],['Where are you?','Kur tu esi?']]],
+  ['n','With milk and sugar?','Ar pienu un cukuru?'],
+  ['m',['With milk. Without sugar.','Ar pienu. Bez cukura.'],[['With bread.','Ar maizi.'],['Turn right.','Pagriezieties pa labi.']]],
+  ['n','Here you are.','Lūdzu, šeit būs.'],
+  ['m',['Thank you! It is delicious.','Paldies! Tas ir garšīgi.'],[['I lost my luggage.','Es pazaudēju bagāžu.'],['See you on Monday.','Tiksimies pirmdien.']]],
+  ['n','Anything else?','Vēl kaut ko?'],
+  ['m',['The bill, please.','Rēķinu, lūdzu.'],[['It is snowing.','Snieg.'],['I miss you.','Man tevis pietrūkst.']]],
+  ['n','That is three euros.','Tas būs trīs eiro.'],
+  ['m',['Can I pay by card?','Vai varu maksāt ar karti?'],[['I am from Latvia.','Es esmu no Latvijas.'],['Good night!','Ar labu nakti!']]],
+  ['n','Yes, of course. Have a nice day!','Jā, protams. Jauku dienu!']]},
+ {u:3,t:'Apģērbu veikalā',npc:'Pārdevēja',c:'#11867f',l:[
+  ['n','Hello! Can I help you?','Sveiki! Vai varu jums palīdzēt?'],
+  ['m',['No, thank you. I am just looking.','Nē, paldies. Es tikai skatos.'],[['Good night.','Ar labu nakti.'],['I have a headache.','Man sāp galva.']]],
+  ['n','OK. Tell me if you need help.','Labi. Sakiet, ja vajag palīdzību.'],
+  ['m',['How much is this?','Cik tas maksā?'],[['Where are you?','Kur tu esi?'],['I wake up early.','Es ceļos agri.']]],
+  ['n','It is fifty euros.','Tas maksā piecdesmit eiro.'],
+  ['m',['It is too expensive.','Tas ir pārāk dārgi.'],[['It is warm.','Ir silti.'],['I am happy.','Es priecājos.']]],
+  ['n','This one is twenty euros.','Šis maksā divdesmit eiro.'],
+  ['m',['Good! Can I pay by card?','Labi! Vai varu maksāt ar karti?'],[['Call an ambulance!','Izsauciet ātro palīdzību!'],['I watch TV.','Es skatos televizoru.']]],
+  ['n','Yes. Do you need a bag?','Jā. Vai jums vajag maisiņu?'],
+  ['m',['Yes, please. That is all, thank you.','Jā, lūdzu. Tas ir viss, paldies.'],[['Turn left.','Pagriezieties pa kreisi.'],['I miss you.','Man tevis pietrūkst.']]]]},
+ {u:4,t:'Pie ārsta',npc:'Ārste',c:'#5363c4',l:[
+  ['n','Good morning. How can I help you?','Labrīt. Kā varu jums palīdzēt?'],
+  ['m',['I feel bad.','Es jūtos slikti.'],[['I like it here.','Man šeit patīk.'],['One coffee, please.','Vienu kafiju, lūdzu.']]],
+  ['n','What is the problem?','Kas jums kaiš?'],
+  ['m',['My back hurts.','Man sāp mugura.'],[['It is too expensive.','Tas ir pārāk dārgi.'],['See you soon.','Drīz tiksimies.']]],
+  ['n','Since when?','Kopš kura laika?'],
+  ['m',['Since yesterday.','Kopš vakardienas.'],[['Good night.','Ar labu nakti.'],['Go straight.','Ejiet taisni.']]],
+  ['n','Do you have a headache?','Vai jums sāp galva?'],
+  ['m',['No. Please speak slowly.','Nē. Lūdzu, runājiet lēnāk.'],[['Happy birthday!','Daudz laimes dzimšanas dienā!'],['Here is my passport.','Lūk, mana pase.']]],
+  ['n','Of course. Take this medicine two times a day.','Protams. Lietojiet šīs zāles divreiz dienā.'],
+  ['m',['Thank you. Where is the pharmacy?','Paldies. Kur ir aptieka?'],[['I wake up early.','Es ceļos agri.'],['Is this seat free?','Vai šī vieta ir brīva?']]],
+  ['n','It is near. Turn left.','Tā ir tuvu. Pagriezieties pa kreisi.']]},
+ {u:5,t:'Lidostā',npc:'Robežsargs',c:'#3a4a5c',l:[
+  ['n','Good afternoon. Passport, please.','Labdien. Pasi, lūdzu.'],
+  ['m',['Here is my passport.','Lūk, mana pase.'],[['I drink coffee.','Es dzeru kafiju.'],['It is cold.','Ir auksti.']]],
+  ['n','Where are you from?','No kurienes jūs esat?'],
+  ['m',['I am from Latvia.','Es esmu no Latvijas.'],[['My back hurts.','Man sāp mugura.'],['Sunday.','Svētdiena.']]],
+  ['n','Why are you visiting?','Kāpēc jūs ieceļojat?'],
+  ['m',['I am visiting my grandson.','Es apciemoju mazdēlu.'],[['I lost my luggage.','Es pazaudēju bagāžu.'],['Turn right.','Pagriezieties pa labi.']]],
+  ['n','Have a nice trip!','Jauku braucienu!'],
+  ['m',['Thank you! Where is the bus stop?','Paldies! Kur ir autobusa pietura?'],[['I am just looking.','Es tikai skatos.'],['How was school?','Kā gāja skolā?']]],
+  ['n','Go straight and turn right.','Ejiet taisni un pagriezieties pa labi.'],
+  ['m',['Thank you very much!','Liels paldies!'],[['Good night.','Ar labu nakti.'],['I cook dinner.','Es gatavoju vakariņas.']]]]},
+ {u:6,t:'Mazmeita ciemos',npc:'Līza',c:'#8a5a2b',l:[
+  ['n','Grandma, what do you do in the morning?','Vecmāmiņ, ko tu dari no rīta?'],
+  ['m',['I wake up early. I drink coffee.','Es ceļos agri. Es dzeru kafiju.'],[['Call an ambulance!','Izsauciet ātro palīdzību!'],['It is too expensive.','Tas ir pārāk dārgi.']]],
+  ['n','And in the evening?','Un vakarā?'],
+  ['m',['I cook dinner and I watch TV.','Es gatavoju vakariņas un skatos televizoru.'],[['Here is my passport.','Lūk, mana pase.'],['Turn left.','Pagriezieties pa kreisi.']]],
+  ['n','Where is the kitchen?','Kur ir virtuve?'],
+  ['m',['The kitchen is here.','Virtuve ir šeit.'],[['The bill, please.','Rēķinu, lūdzu.'],['I am fine.','Man iet labi.']]],
+  ['n','I am tired.','Es esmu nogurusi.'],
+  ['m',['Go to bed. Good night!','Ej gulēt. Ar labu nakti!'],[['Nice weather today.','Šodien jauks laiks.'],['Where is gate five?','Kur ir piektā izeja?']]]]},
+ {u:7,t:'Norunājam tikšanos',npc:'Draudzene Mērija',c:'#7b55d0',l:[
+  ['n','Hi! Are you free on Monday?','Sveiki! Vai pirmdien tev ir brīvs laiks?'],
+  ['m',['Yes. In the morning.','Jā. No rīta.'],[['It is snowing.','Snieg.'],['My back hurts.','Man sāp mugura.']]],
+  ['n','Great! What time?','Lieliski! Cikos?'],
+  ['m',['At ten o\'clock.','Desmitos.'],[['It is too expensive.','Tas ir pārāk dārgi.'],['I love you.','Es tevi mīlu.']]],
+  ['n','OK. Where?','Labi. Kur?'],
+  ['m',['In the park.','Parkā.'],[['Good night.','Ar labu nakti.'],['I am retired.','Esmu pensijā.']]],
+  ['n','Perfect! See you on Monday.','Lieliski! Tiksimies pirmdien.'],
+  ['m',['See you on Monday! Have a nice day.','Tiksimies pirmdien! Jauku dienu.'],[['Happy birthday!','Daudz laimes dzimšanas dienā!'],['How much is this?','Cik tas maksā?']]]]},
+ {u:8,t:'Sarunājamies par laiku',npc:'Meita Kate',c:'#2a8bb0',l:[
+  ['n','Good morning, Mum! Is it cold in Latvia now?','Labrīt, mamm! Vai Latvijā tagad ir auksti?'],
+  ['m',['Yes, it is cold. It is snowing.','Jā, ir auksti. Snieg.'],[['I drink coffee.','Es dzeru kafiju.'],['Here is my passport.','Lūk, mana pase.']]],
+  ['n','Here it is warm, but it is raining.','Šeit ir silti, bet līst lietus.'],
+  ['m',['I like sun.','Man patīk saule.'],[['The bill, please.','Rēķinu, lūdzu.'],['I feel bad.','Es jūtos slikti.']]],
+  ['n','Me too! Is there wind?','Man arī! Vai ir vējš?'],
+  ['m',['Yes, there is strong wind.','Jā, ir stiprs vējš.'],[['Turn right.','Pagriezieties pa labi.'],['Call me.','Piezvani man.']]],
+  ['n','Stay warm! Have a nice day.','Saģērbies silti! Jauku dienu.'],
+  ['m',['Thank you, you too!','Paldies, tev arī!'],[['Where is the station?','Kur ir stacija?'],['I am just looking.','Es tikai skatos.']]]]},
+ {u:9,t:'Ceļa jautāšana',npc:'Garāmgājējs',c:'#9b2d6f',l:[
+  ['n','Hello! Can I help you?','Sveiki! Vai varu jums palīdzēt?'],
+  ['m',['Yes, please. Where is the station?','Jā, lūdzu. Kur ir stacija?'],[['I miss you.','Man tevis pietrūkst.'],['It is delicious.','Tas ir garšīgi.']]],
+  ['n','Go straight and turn left.','Ejiet taisni un pagriezieties pa kreisi.'],
+  ['m',['Is it far?','Vai tas ir tālu?'],[['I wake up early.','Es ceļos agri.'],['Good evening.','Labvakar.']]],
+  ['n','No, it is near. Five minutes.','Nē, tas ir tuvu. Piecas minūtes.'],
+  ['m',['Thank you! And where is the bank?','Paldies! Un kur ir banka?'],[['How was school?','Kā gāja skolā?'],['I am retired.','Esmu pensijā.']]],
+  ['n','The bank is next to the post office.','Banka ir blakus pastam.'],
+  ['m',['Thank you very much! Have a nice day.','Liels paldies! Jauku dienu.'],[['My flight is delayed.','Mans reiss kavējas.'],['I have a headache.','Man sāp galva.']]]]},
+ {u:10,t:'Saruna ar kaimiņu',npc:'Kaimiņš Džons',c:'#a0522d',l:[
+  ['n','Hello! Nice weather today.','Sveiki! Šodien jauks laiks.'],
+  ['m',['Yes! I like it here.','Jā! Man šeit patīk.'],[['The bill, please.','Rēķinu, lūdzu.'],['I lost my luggage.','Es pazaudēju bagāžu.']]],
+  ['n','What do you do?','Ar ko jūs nodarbojaties?'],
+  ['m',['I am retired.','Esmu pensijā.'],[['Turn left.','Pagriezieties pa kreisi.'],['One coffee, please.','Vienu kafiju, lūdzu.']]],
+  ['n','Do you have grandchildren?','Vai jums ir mazbērni?'],
+  ['m',['Yes, I have two grandchildren.','Jā, man ir divi mazbērni.'],[['It is snowing.','Snieg.'],['Where is the toilet?','Kur ir tualete?']]],
+  ['n','That is nice! Have a nice day.','Cik jauki! Jauku dienu.'],
+  ['m',['Have a nice day! Goodbye!','Jauku dienu! Uz redzēšanos!'],[['Good morning!','Labrīt!'],['Call an ambulance!','Izsauciet ātro palīdzību!']]]]}
+];
+const SOUNDS=[
+ {id:'th',t:'TH kā „think”',d:'Mēles galu viegli novieto starp augšējiem un apakšējiem zobiem un izpūt gaisu, bez balss.',no:'Nesaki „s” (sink), „t” (tink) vai „f” (fink).',ex:['think','thank you','three','Thursday'],
+  pairs:[['think','sink'],['thank','sank'],['three','tree'],['thick','sick'],['mouth','mouse']],say:['think','three','thank you','Thursday']},
+ {id:'dh',t:'TH kā „the”',d:'Tāpat mēle starp zobiem, bet ar balsi: jāsajūt viegla dūkoņa.',no:'Nesaki „ze” vai „de”: the nav „ze”!',ex:['the','this','mother','weather'],
+  pairs:[['then','den'],['they','day'],['those','doze'],['breathe','breeze']],say:['the','this','mother','weather']},
+ {id:'w',t:'W kā „water”',d:'Lūpas sakļauj apaļas kā „u” un tad atver. Augšējie zobi lūpai NEpieskaras.',no:'Nesaki „v”: „wine” un „vine” ir dažādi vārdi!',ex:['water','window','where','Wednesday'],
+  pairs:[['wine','vine'],['west','vest'],['wet','vet'],['while','vile']],say:['water','window','where','Wednesday']},
+ {id:'ii',t:'Īss i un garš ī',d:'„Sheep” ir garš un sasprindzināts ī. „Ship” ir īss, vaļīgs i.',no:'Jāsadzird atšķirība: sheep (aita) un ship (kuģis).',ex:['sheep','ship','seat','sit'],
+  pairs:[['ship','sheep'],['sit','seat'],['live','leave'],['fill','feel']],say:['sheep','ship','leave','live']},
+ {id:'ae',t:'Plats a kā „cat”',d:'Mute plaši vaļā, mēle zemu: skaņa starp latviešu „a” un „e”.',no:'„Bad” nav „bed”: bad (slikts), bed (gulta).',ex:['cat','bad','man','thank you'],
+  pairs:[['bad','bed'],['man','men'],['pan','pen'],['sad','said']],say:['bad','man','cat','happy']},
+ {id:'end',t:'Vārda beigas',d:'Angliski balsīgās beigu skaņas paliek balsīgas: bed beidzas ar īstu „d”, bag ar īstu „g”.',no:'Neizrunā „bed” kā „bet” vai „dog” kā „dok”.',ex:['bed','bag','dog','good'],
+  pairs:[['bed','bet'],['dog','dock'],['bag','back'],['eyes','ice']],say:['bed','dog','bag','good']}
+];
+const SW={think:['domāt','{th}ink'],sink:['izlietne','sink'],thank:['pateikties','{th}{ae}nk'],sank:['nogrima','s{ae}nk'],three:['trīs','{th}rī'],tree:['koks','trī'],thick:['biezs','{th}ik'],sick:['slims','sik'],mouth:['mute','mau{th}'],mouse:['pele','maus'],
+ then:['tad','{dh}en'],den:['midzenis','den'],they:['viņi','{dh}ei'],day:['diena','dei'],those:['tie','{dh}ouz'],doze:['snaust','douz'],breathe:['elpot','brī{dh}'],breeze:['vējiņš','brīz'],
+ wine:['vīns','{w}ain'],vine:['vīnogulājs','vain'],west:['rietumi','{w}est'],vest:['veste','vest'],wet:['slapjš','{w}et'],vet:['veterinārārsts','vet'],while:['kamēr','{w}ail'],vile:['riebīgs','vail'],
+ ship:['kuģis','šip (īss)'],sheep:['aita','šīp (garš)'],sit:['sēdēt','sit'],seat:['sēdeklis','sīt'],live:['dzīvot','liv'],leave:['aiziet','līv'],fill:['piepildīt','fil'],feel:['just','fīl'],
+ bad:['slikts','b{ae}d'],bed:['gulta','bed'],man:['vīrietis','m{ae}n'],men:['vīrieši','men'],pan:['panna','p{ae}n'],pen:['pildspalva','pen'],sad:['skumjš','s{ae}d'],said:['teica','sed'],
+ bet:['derības','bet'],dog:['suns','dog'],dock:['piestātne','dok'],bag:['soma','b{ae}g'],back:['mugura','b{ae}k'],eyes:['acis','aiz'],ice:['ledus','ais'],good:['labs','gud'],
+ water:['ūdens','{w}ōtə'],window:['logs','{w}indou'],where:['kur','{w}eə'],Wednesday:['trešdiena','{w}enzdei'],the:['noteiktais artikuls','{dh}ə'],this:['šis','{dh}is'],mother:['māte','ma{dh}ə'],weather:['laikapstākļi','{w}e{dh}ə'],
+ Thursday:['ceturtdiena','{th}ērzdei'],'thank you':['paldies','{th}{ae}nk jū'],cat:['kaķis','k{ae}t'],happy:['laimīgs','h{ae}pi']};
+const SWI=w=>[w,(SW[w]||['',''])[0],(SW[w]||['',w])[1]];
 const ALL=UNITS.flatMap(u=>u.l.flatMap(l=>l.i));
 const FL=UNITS.flatMap((u,ui)=>u.l.map((l,li)=>[ui,li]));
 const K=(ui,li)=>'u'+ui+'l'+li;
@@ -357,6 +531,8 @@ const dayOff=n=>{const d=new Date();d.setDate(d.getDate()-n);return dstr(d)};
 const today=()=>dayOff(0);
 const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/[^a-zāčēģīķļņšūž' ]/g,' ').replace(/\s+/g,' ').trim();
 function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+const SNDTIP={th:'th kā „think”: mēles gals starp zobiem, izpūt gaisu. NEVIS s, t vai f.',dh:'th kā „the”: mēles gals starp zobiem, ar balsi (dūc). NEVIS z vai d.',w:'w: lūpas apaļas kā „u”, zobi nepieskaras lūpai. NEVIS v.',ae:'plats a (kā „cat”): mute plaši vaļā, skaņa starp a un e.'};
+function pr(x){return esc(x).replace(/\{(th|dh|w|ae)\}/g,(m,k)=>'<b class="snd" data-snd="'+k+'" title="'+SNDTIP[k]+'">'+(k==='dh'?'th':k==='ae'?'a':k)+'</b>')}
 const words=s=>s.replace(/[?!.,]/g,'').split(' ').filter(Boolean);
 
 const I={
@@ -375,6 +551,7 @@ const I={
  chat:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 1-2zm3 6v2h2V9zm4 0v2h2V9zm4 0v2h2V9z"/></svg>',
  shop:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16l1 5a3 3 0 0 1-5.5 1.6A3 3 0 0 1 12 12a3 3 0 0 1-3.5-1.4A3 3 0 0 1 3 9zm1 9.5a4.8 4.8 0 0 0 2 .5V20h10v-6a4.8 4.8 0 0 0 2-.5V22H5z"/></svg>',
  user:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-9 2.2-9 5.5V22h18v-2.5c0-3.3-4.6-5.5-9-5.5z"/></svg>',
+ brain:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3a3 3 0 0 0-3 3 3 3 0 0 0-3 3c0 1 .5 2 1.3 2.5A3 3 0 0 0 6 17a3 3 0 0 0 3 3h2V3zm6 0h-2v17h2a3 3 0 0 0 3-3 3 3 0 0 0 1.7-5.5A3 3 0 0 0 21 9a3 3 0 0 0-3-3 3 3 0 0 0-3-3z"/></svg>',
  trophy:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6v2H2v3a5 5 0 0 0 4.6 5A6 6 0 0 0 11 15.9V19H7v3h10v-3h-4v-3.1A6 6 0 0 0 17.4 12 5 5 0 0 0 22 7V4h-4zM4 7V6h2v4a3 3 0 0 1-2-3zm16 0a3 3 0 0 1-2 3V6h2z"/></svg>',
  shield:'<svg viewBox="0 0 24 24" fill="#2f7de1"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5z"/><path d="m10.5 15.5-3-3 1.4-1.4 1.6 1.6 4.6-4.6 1.4 1.4z" fill="#fff"/></svg>',
  bolt:'<svg viewBox="0 0 24 24" fill="#7b55d0"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
@@ -391,9 +568,11 @@ const PRAISE=['Lieliski!','Pareizi!','Izcili!','Tieši tā!','Super!','Malacis!'
 const CHEER=['Tu vari!','Turpini tā!','Katru dienu mazliet — un izdosies!','Kļūdīties ir normāli!','Vēl viena nodarbība?'];
 
 /* ---------- state ---------- */
-const DEF={name:'',goal:20,onboard:false,xp:0,amber:50,hearts:5,heartsAt:0,streak:0,best:0,last:'',freeze:0,dbl:0,done:{},chests:{},seen:{},mist:{},days:{},ach:{},sound:true,perfect:0,spoke:0,asked:0,bestCombo:0,uid:''};
+const DEF={name:'',goal:20,onboard:false,xp:0,amber:50,hearts:5,heartsAt:0,streak:0,best:0,last:'',freeze:0,dbl:0,done:{},chests:{},seen:{},mist:{},days:{},ach:{},sound:true,perfect:0,spoke:0,asked:0,bestCombo:0,uid:'',dlg:{},srs:null};
 let st;try{st=Object.assign({},DEF,JSON.parse(localStorage.getItem('runa2')||'{}'))}catch(e){st=Object.assign({},DEF)}
 if(!st.uid){st.uid=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2))}
+if(!st.dlg)st.dlg={};
+if(!st.srs){st.srs={};Object.keys(st.seen||{}).forEach(k=>{st.srs[k]={b:Math.min(5,st.seen[k]||1),d:today()}})}
 const save=()=>{try{localStorage.setItem('runa2',JSON.stringify(st))}catch(e){}};
 function regen(){
   if(st.hearts>=5){st.hearts=5;st.heartsAt=0;return}
@@ -461,6 +640,12 @@ function lessonState(ui,li){
   return FL.slice(0,idx).every(([a,b])=>st.done[K(a,b)])?'cur':'lock';
 }
 const OFF=[0,56,84,56,0,-56,-84,-56];
+const LVL=ui=>ui==null?1:ui<4?1:ui<8?2:3;
+const LVLN=['','A0 · Iesācējs','A1 · Pamati','A2 · Sarunas'];
+const SRS_DAYS=[0,1,2,4,7,14];
+function srsSet(en,ok){const r=st.srs[en]||{b:0,d:today()};r.b=ok?Math.min(5,r.b+1):1;r.d=dayAhead(SRS_DAYS[r.b]);st.srs[en]=r}
+function dayAhead(n){const d=new Date();d.setDate(d.getDate()+n);return dstr(d)}
+function srsDue(){const t=today();return ALL.filter(it=>st.srs[it[0]]&&st.srs[it[0]].d<=t)}
 function qToday(){if(!st.q||st.q.d!==today())st.q={d:today(),les:0,cmb:0,cl:0};return st.q}
 function questCard(){
   const q=qToday(),x=st.days[today()]||0;
@@ -486,15 +671,21 @@ function daysLeft(){const d=new Date();return 7-((d.getDay()+6)%7)}
 const VIEWS={
  path(){
   let h=goalCard()+questCard(),n=0;
+  {const sd=st.snd||{};h+='<div class="card" style="margin-top:12px"><h3 style="font-size:19px;display:flex;align-items:center;gap:8px">'+I.mic.replace('<svg','<svg width="24" height="24" style="color:var(--blue)"')+'Izrunas skola <small style="color:var(--soft);font-size:15px;font-weight:700">'+Object.keys(sd).length+'/'+SOUNDS.length+'</small></h3><p class="sub" style="margin:2px 0 0;font-size:16px">Skaņas, kurās latvieši kļūdās visbiežāk. Iemācies tās pareizi jau no sākuma.</p><div class="sndlist">'+SOUNDS.map(x=>'<button class="b3 sndb'+(sd[x.id]?' done':'')+'" data-sound="'+x.id+'"><b>'+esc(x.t.split(' ')[0])+'</b><small>'+esc(x.t)+'</small></button>').join('')+'</div></div>'}
   const mc=Object.keys(st.mist).length;
-  if(mc)h+='<button class="card practice" data-act="practice">'+'<span class="stat hr">'+I.heart+'</span><span class="gt"><b>Atkārto kļūdas</b><br><small style="color:var(--soft)">'+mc+' vārdi gaida · atgūsti sirsniņu</small></span><span class="b3 blue" style="display:grid;place-items:center">Sākt</span></button>';
+  const dueN=srsDue().length;
+  if(dueN>=1)h+='<button class="card srs" data-act="practice"><span class="qi">'+I.brain+'</span><span class="gt"><b>Atkārtošana</b><br><small style="color:var(--soft)">'+dueN+(dueN===1?' vārds gaida':' vārdi gaida')+' · tā vārdi paliek atmiņā</small></span><span class="b3 blue" style="display:grid;place-items:center">Sākt</span></button>';
+  else if(mc)h+='<button class="card practice" data-act="practice">'+'<span class="stat hr">'+I.heart+'</span><span class="gt"><b>Atkārto kļūdas</b><br><small style="color:var(--soft)">'+mc+' vārdi gaida · atgūsti sirsniņu</small></span><span class="b3 blue" style="display:grid;place-items:center">Sākt</span></button>';
   UNITS.forEach((u,ui)=>{
     const dn=u.l.filter((l,li)=>st.done[K(ui,li)]).length;
-    h+='<section class="unit"><div class="uhead" style="--uc:'+u.c+'"><div><div class="uno">'+(ui+1)+'. nodaļa</div><h2>'+esc(u.t)+'</h2><p>'+esc(u.d)+'</p><div class="up"><i style="width:'+Math.round(100*dn/u.l.length)+'%"></i></div><div class="upt">'+dn+'/'+u.l.length+' nodarbības</div></div><button class="b3 ughost" data-guide="'+ui+'">Vārdi</button></div><div class="path">';
+    h+='<section class="unit"><div class="uhead" style="--uc:'+u.c+'"><div><div class="uno">'+(ui+1)+'. nodaļa · '+LVLN[LVL(ui)]+'</div><h2>'+esc(u.t)+'</h2><p>'+esc(u.d)+'</p><div class="up"><i style="width:'+Math.round(100*dn/u.l.length)+'%"></i></div><div class="upt">'+dn+'/'+u.l.length+' nodarbības</div></div><button class="b3 ughost" data-guide="'+ui+'">Vārdi</button></div><div class="path">';
     u.l.forEach((l,li)=>{
       const s=lessonState(ui,li);
       h+='<div class="nwrap" style="--x:'+OFF[n%8]+'px;animation-delay:'+Math.min(n++,14)*45+'ms">'+(s==='cur'?'<div class="startbub" style="--uc:'+u.c+'">Sākt</div>':'')+'<button class="node '+s+'" style="--uc:'+u.c+'" data-lesson="'+ui+'-'+li+'" aria-label="'+esc(l.t)+'">'+(s==='done'?I.check:s==='lock'?I.lock:I.star)+'</button><div class="nlabel">'+esc(l.t)+'</div>'+(s==='cur'?'<div class="nmascot'+(OFF[(n-1)%8]>0?' l':'')+'">'+mascot('happy',72)+'</div>':'')+'</div>';
     });
+    const dg=DLG.find(x=>x.u===ui);
+    if(dg){const unitDone=u.l.every((l,li)=>st.done[K(ui,li)]);const ds=st.dlg[ui]?'done':unitDone?'cur':'lock';
+      h+='<div class="nwrap" style="--x:'+OFF[n%8]+'px;animation-delay:'+Math.min(n++,14)*45+'ms"><button class="node dnode '+ds+'" style="--uc:'+dg.c+'" data-dlg="'+ui+'" aria-label="Saruna">'+(ds==='lock'?I.lock:I.chat)+'</button><div class="nlabel">Saruna: '+esc(dg.t)+(st.dlg[ui]>=3?' ★★★':st.dlg[ui]>=2?' ★★':st.dlg[ui]?' ★':'')+'</div></div>'}
     const allDone=u.l.every((l,li)=>st.done[K(ui,li)]),cl=st.chests[ui];
     h+='<div class="nwrap" style="--x:'+OFF[n++%8]+'px"><button class="node chest '+(cl?'done':allDone?'':'lock')+'" style="--uc:var(--amber)" data-chest="'+ui+'" aria-label="Lāde">'+I.chest+'</button><div class="nlabel">'+(cl?'Atvērta':'Lāde: +30 dzintari')+'</div></div>';
     h+='</div></section>';
@@ -567,7 +758,7 @@ const VIEWS={
 };
 function wordRow(it){
   const s=Math.min(5,st.seen[it[0]]||0);
-  return '<div class="row"><button class="b3" data-say="'+esc(it[0])+'" aria-label="Klausīties" style="min-height:48px;padding:6px 12px;color:var(--blue)">'+I.spk.replace('<svg','<svg width="24" height="24"')+'</button><div class="gt"><div class="en">'+esc(it[0])+'</div><div class="lv">'+esc(it[1])+' · <span style="color:var(--red)">'+esc(it[2])+'</span></div></div><div class="str" aria-label="Zināšanas '+s+' no 5">'+[1,2,3,4,5].map(k=>'<i class="'+(k<=s?'f':'')+'"></i>').join('')+'</div></div>';
+  return '<div class="row"><button class="b3" data-say="'+esc(it[0])+'" aria-label="Klausīties" style="min-height:48px;padding:6px 12px;color:var(--blue)">'+I.spk.replace('<svg','<svg width="24" height="24"')+'</button><div class="gt"><div class="en">'+esc(it[0])+'</div><div class="lv">'+esc(it[1])+' · <span style="color:var(--red)">'+pr(it[2])+'</span></div></div><div class="str" aria-label="Zināšanas '+s+' no 5">'+[1,2,3,4,5].map(k=>'<i class="'+(k<=s?'f':'')+'"></i>').join('')+'</div></div>';
 }
 
 /* ---------- achievements ---------- */
@@ -583,6 +774,11 @@ const ACH=[
  ['unit','Nodaļa pabeigta','Pabeidz visu nodaļu',()=>UNITS.some((u,ui)=>u.l.every((l,li)=>st.done[K(ui,li)]))],
  ['speak','Runātājs','Pareizi pasaki frāzi skaļi',()=>st.spoke>=1],
  ['ask','Zinātkārais','Uzdod jautājumu skolotājam',()=>st.asked>=1],
+ ['dlg1','Pirmā saruna','Pabeidz pirmo sarunu',()=>Object.keys(st.dlg||{}).length>=1],
+ ['dlgear','Laba dzirde','Izej sarunu pēc dzirdes, bez teksta',()=>Object.values(st.dlg||{}).some(v=>v>=2)],
+ ['snd','Tīra izruna','Izej visas 6 izrunas skolas skaņas',()=>SOUNDS.every(x=>(st.snd||{})[x.id])],
+ ['dlgall','Sarunu meistars','Pabeidz visas sarunas',()=>DLG.every(x=>(st.dlg||{})[x.u])],
+ ['dlgspk','Runātājs bez lapiņas','Izej sarunu, runājot pats',()=>Object.values(st.dlg||{}).some(v=>v>=3)],
  ['c5','Iekūrās!','Atbildi pareizi 5 reizes pēc kārtas',()=>(st.bestCombo||0)>=5],
  ['c10','Kombo meistars','Atbildi pareizi 10 reizes pēc kārtas',()=>(st.bestCombo||0)>=10],
  ['w120','Vārdu bagātnieks','Iemācies 120 vārdus un frāzes',()=>Object.keys(st.seen).length>=120],
@@ -596,22 +792,37 @@ function optsFrom(it,pool,field,n){
   const others=shuf(pool.filter(x=>x!==it&&x[field]!==it[field])).slice(0,n-1).map(x=>x[field]);
   return shuf([it[field],...others]);
 }
-function pickType(it,k,pool){
-  const long=words(it[0]).length>=3;
-  let types=long?['build','choose','listen','build']:['choose','listen','type','choose'];
-  if(!canHear())types=types.filter(t=>t!=='listen'&&t!=='type');
-  return {t:types[k%types.length],it,pool};
+function pickType(it,k,pool,lv){
+  const long=words(it[0]).length>=3;lv=lv||1;
+  const T={1:[['build','choose','listen','build'],['choose','listen','type','choose']],
+           2:[['build','speak','listen','build'],['type','speak','listen','choose']],
+           3:[['speak','build','speak','type'],['speak','type','listen','speak']]}[lv];
+  let types=long?T[0]:T[1];
+  if(!D||(L&&L.noSpeak))types=types.map(t=>t==='speak'?(long?'build':'type'):t);
+  if(!canHear())types=types.map(t=>t==='listen'||t==='type'?(long?'build':'choose'):t);
+  return {t:types[k%types.length],it,pool,lv};
 }
-function genLesson(items,pool,review){
-  const ex=[];
-  items.forEach((it,k)=>{if(!review&&!st.seen[it[0]])ex.push({t:'intro',it});ex.push(pickType(it,k,pool))});
+function genLesson(items,pool,review,lv){
+  const ex=[];lv=lv||1;
+  items.forEach((it,k)=>{if(!review&&!st.seen[it[0]])ex.push({t:'intro',it});ex.push(pickType(it,k,pool,lv))});
   if(items.length>=4)ex.splice(Math.min(ex.length,7),0,{t:'match',its:shuf(items).slice(0,5)});
-  shuf(items).slice(0,4).forEach((it,k)=>ex.push(pickType(it,k+1,pool)));
-  if(D)ex.splice(Math.max(3,ex.length-3),0,{t:'speak',it:rand(items)});
+  shuf(items).slice(0,4).forEach((it,k)=>ex.push(pickType(it,k+1,pool,lv)));
+  if(D&&lv===1)ex.splice(Math.max(3,ex.length-3),0,{t:'speak',it:rand(items)});
   return ex;
 }
+function startSound(id){
+  const S0=SOUNDS.find(x=>x.id===id);if(!S0)return;
+  const ex=[{t:'tip',s:S0,it:SWI(S0.ex[0])}];
+  const pairs=shuf(S0.pairs);
+  if(canHear())pairs.forEach(pp=>{const w=rand(pp);ex.push({t:'pair',pp,it:SWI(w),snd:id})});
+  if(D)S0.say.slice(0,3).forEach(w=>ex.push({t:'speak',it:SWI(w),snd:id}));
+  if(canHear())shuf(S0.pairs).slice(0,2).forEach(pp=>{const w=rand(pp);ex.push({t:'pair',pp,it:SWI(w),snd:id})});
+  if(ex.length<2)ex.push({t:'tip',s:S0,it:SWI(S0.ex[1])});
+  startSession(S0.pairs.flat().map(SWI),{review:true,ex,snd:id});
+}
 function startSession(items,opt){
-  L={items,key:opt.key||null,ui:opt.ui,review:!!opt.review,ex:genLesson(items,opt.pool||items,!!opt.review),i:0,ok:0,bad:0,combo:0,maxCombo:0,lastH:st.hearts,t0:Date.now(),phase:'ans',noSpeak:false};
+  DG=null;$('#cta').hidden=false;
+  L={items,key:opt.key||null,ui:opt.ui,review:!!opt.review,ex:opt.ex||genLesson(items,opt.pool||items,!!opt.review,opt.review?2:LVL(opt.ui)),snd:opt.snd||null,i:0,ok:0,bad:0,combo:0,maxCombo:0,lastH:st.hearts,t0:Date.now(),phase:'ans',noSpeak:false};
   $('#lesson').hidden=false;document.body.classList.add('inlesson');closeModal();renderEx();
 }
 function head(bump){
@@ -645,9 +856,19 @@ function renderEx(){
   const combo='';
   const it=e.it;let h='';
   if(e.t==='intro'){
-    st.seen[it[0]]=st.seen[it[0]]||1;
-    h='<div class="intro"><span class="tag">Jauns vārds</span><div>'+mascot('happy',96)+'</div><div class="en">'+esc(it[0])+'</div><div class="lv">'+esc(it[1])+'</div><div class="pron">Izruna: <b>'+esc(it[2])+'</b></div>'+(canHear()?'<div class="bigspk" style="margin-top:18px"><button class="b3 blue spk sm" data-say="'+esc(it[0])+'" aria-label="Klausīties">'+I.spk+'</button><button class="b3 spk sm" data-slow="'+esc(it[0])+'" aria-label="Lēnāk" style="color:var(--blue)">'+I.turtle+'</button></div>':'')+'</div>';
+    st.seen[it[0]]=st.seen[it[0]]||1;if(!st.srs[it[0]])st.srs[it[0]]={b:1,d:dayAhead(1)};
+    h='<div class="intro"><span class="tag">Jauns vārds</span><div>'+mascot('happy',96)+'</div><div class="en">'+esc(it[0])+'</div><div class="lv">'+esc(it[1])+'</div><div class="pron">Izruna: <b>'+pr(it[2])+'</b></div>'+(/\{(th|dh|w|ae)\}/.test(it[2])?'<p class="sub" style="font-size:15px;margin-top:6px">Zilā skaņa ir īpaša: uzspied uz tās, lai redzētu, kā to izrunāt.</p>':'')+''+(canHear()?'<div class="bigspk" style="margin-top:18px"><button class="b3 blue spk sm" data-say="'+esc(it[0])+'" aria-label="Klausīties">'+I.spk+'</button><button class="b3 spk sm" data-slow="'+esc(it[0])+'" aria-label="Lēnāk" style="color:var(--blue)">'+I.turtle+'</button></div>':'')+'</div>';
     b.innerHTML=h;setCta('Turpināt',true);say(it[0]);return;
+  }
+  if(e.t==='tip'){
+    const S0=e.s;
+    h='<span class="tag" style="display:inline-block;background:var(--blue);color:#fff;border-radius:10px;padding:2px 12px;font-size:15px">Izrunas skola</span><p class="ins" style="margin-top:10px">'+esc(S0.t)+'</p><div class="say">'+mascot('happy',72)+'<div class="tipcard" style="flex:1"><div class="mouth">'+esc(S0.d)+'</div><div class="no">'+esc(S0.no)+'</div><div class="ex">'+S0.ex.map(w=>'<button class="b3" data-say="'+esc(w)+'">'+I.spk+esc(w)+'</button>').join('')+'</div></div></div>';
+    b.innerHTML=h;setCta('Sāku!',true);say(S0.ex[0]);return;
+  }
+  if(e.t==='pair'){
+    e.opts=e.opts||shuf(e.pp.slice());
+    h='<p class="ins">Kuru vārdu tu dzirdi?</p><div class="bigspk"><button class="b3 blue spk" data-say="'+esc(it[0])+'" aria-label="Klausīties">'+I.spk+'</button><button class="b3 spk sm" data-slow="'+esc(it[0])+'" aria-label="Lēnāk" style="color:var(--blue);align-self:end">'+I.turtle+'</button></div><div class="opts">'+e.opts.map((o,k)=>{const x=SWI(o);return '<button class="b3 opt" data-opt="'+k+'"><span class="k">'+(k+1)+'</span><span>'+esc(o)+' <small style="color:var(--soft);font-weight:700">('+esc(x[1])+')</small></span></button>'}).join('')+'</div>';
+    L.cur={check:()=>({ok:e.opts[L.sel]===it[0]})};say(it[0]);
   }
   if(e.t==='choose'){
     e.opts=e.opts||optsFrom(it,e.pool.length>=4?e.pool:ALL,0,4);
@@ -660,7 +881,7 @@ function renderEx(){
     L.cur={check:()=>({ok:e.opts[L.sel]===it[1]})};say(it[0]);
   }
   if(e.t==='build'){
-    if(!e.tiles){const tw=words(it[0]);const tl=new Set(tw.map(w=>w.toLowerCase()));const dis=shuf([...new Set((e.pool.length>=4?e.pool:ALL).filter(x=>x!==it).flatMap(x=>words(x[0])))].filter(w=>!tl.has(w.toLowerCase()))).slice(0,3);e.tiles=shuf(tw.concat(dis))}
+    if(!e.tiles){const tw=words(it[0]);const tl=new Set(tw.map(w=>w.toLowerCase()));const dis=shuf([...new Set((e.pool.length>=4?e.pool:ALL).filter(x=>x!==it).flatMap(x=>words(x[0])))].filter(w=>!tl.has(w.toLowerCase()))).slice(0,(e.lv||1)>=3?5:3);e.tiles=shuf(tw.concat(dis))}
     L.picked=[];
     h=combo+'<p class="ins">Saliec teikumu angliski</p><div class="say">'+mascot('n',72)+'<div class="bubble">'+esc(it[1])+'</div></div><div class="ansline" id="ansl"></div><div class="bank" id="bank">'+e.tiles.map((w,k)=>'<button class="b3 tile" data-tile="'+k+'">'+esc(w)+'</button>').join('')+'</div>';
     L.cur={check:()=>({ok:norm(L.picked.map(k=>e.tiles[k]).join(' '))===norm(it[0])})};
@@ -677,7 +898,7 @@ function renderEx(){
   if(e.t==='speak'){
     if(L.noSpeak||!D){L.i++;return L.i>=L.ex.length?finish():renderEx()}
     L.heard='';
-    h='<p class="ins">Saki skaļi angliski</p><div class="say">'+mascot('n',72)+'<div class="bubble">'+esc(it[0])+'<div style="font-size:16px;color:var(--soft);font-weight:700">'+esc(it[1])+' · <span style="color:var(--red)">'+esc(it[2])+'</span></div></div></div><button class="b3 blue mic" id="micb" aria-label="Runāt">'+I.mic+'</button><div class="heard" id="heard">Nospied mikrofonu un runā</div><button class="skip" data-act="nospeak">Šobrīd nevaru runāt</button>';
+    h='<p class="ins">Saki skaļi angliski</p><div class="say">'+mascot('n',72)+'<div class="bubble">'+esc(it[0])+'<div style="font-size:16px;color:var(--soft);font-weight:700">'+esc(it[1])+' · <span style="color:var(--red)">'+pr(it[2])+'</span></div></div></div><button class="b3 blue mic" id="micb" aria-label="Runāt">'+I.mic+'</button><div class="heard" id="heard">Nospied mikrofonu un runā</div><button class="skip" data-act="nospeak">Šobrīd nevaru runāt</button>';
     L.cur={check:()=>{const r=speakScore(it[0],L.heard);if(r>=0.6){st.spoke++}return{ok:r>=0.6}}};
   }
   b.innerHTML=h;
@@ -693,23 +914,23 @@ function check(){
   const e=L.ex[L.i],it=e.it,r=L.cur.check();
   L.phase='fb';$('#lbody').classList.add('locked');
   const selB=document.querySelector('.opt.sel');
-  if(e.t==='choose'||e.t==='listen'){const ans=e.t==='choose'?it[0]:it[1];document.querySelectorAll('.opts .opt').forEach((b,k)=>{b.classList.remove('sel');if(e.opts[k]===ans)b.classList.add('right');else if(b===selB)b.classList.add('wrong')})}
+  if(e.t==='choose'||e.t==='listen'||e.t==='pair'){const ans=e.t==='listen'?it[1]:it[0];document.querySelectorAll('.opts .opt').forEach((b,k)=>{b.classList.remove('sel');if(e.opts[k]===ans)b.classList.add('right');else if(b===selB)b.classList.add('wrong')})}
   if(e.t==='build'){const a=$('#ansl');if(a)a.classList.add(r.ok?'right':'wrong')}
   if(r.ok){
     L.ok++;L.combo++;L.maxCombo=Math.max(L.maxCombo,L.combo);st.bestCombo=Math.max(st.bestCombo||0,L.combo);SND.ok(L.combo);
     {const sb=document.querySelector('.opts .opt.right')||$('#ansl');if(sb&&window.CONFETTI_LIB&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const r=sb.getBoundingClientRect();window.CONFETTI_LIB({particleCount:22,spread:60,startVelocity:20,scalar:.7,ticks:70,origin:{x:(r.left+r.width/2)/innerWidth,y:(r.top+r.height/2)/innerHeight},colors:['#2f9e57','#f2a81d','#f5c518'],zIndex:90})}}
     if(L.combo>=3)streakMsg(L.combo);
-    if(L.combo%5===0){setTimeout(SND.combo,250);miniBurst()}st.seen[it[0]]=Math.min(5,(st.seen[it[0]]||0)+1);
+    if(L.combo%5===0){setTimeout(SND.combo,250);miniBurst()}st.seen[it[0]]=Math.min(5,(st.seen[it[0]]||0)+1);srsSet(it[0],true);
     if(st.mist[it[0]]){st.mist[it[0]]--;if(st.mist[it[0]]<=0)delete st.mist[it[0]]}
     foot('ok','<h3><span class="fbm jump">'+mascot('happy',52)+'</span>'+rand(PRAISE)+(L.combo>=3?' <span class="cb">'+I.flame+L.combo+'</span>':'')+'</h3>'+(r.near?'<p>Uzmanies ar rakstību: <b>'+esc(it[0])+'</b></p>':'<p>'+esc(it[0])+' = '+esc(it[1])+'</p>'));
     setCta('Turpināt',true,'okb');
   }else{
-    L.bad++;L.combo=0;SND.bad();st.mist[it[0]]=(st.mist[it[0]]||0)+1;
+    L.bad++;L.combo=0;SND.bad();st.mist[it[0]]=(st.mist[it[0]]||0)+1;srsSet(it[0],false);
     if(!L.review){regen();st.hearts=Math.max(0,st.hearts-1);if(!st.heartsAt)st.heartsAt=Date.now()}
-    const copy=Object.assign({},e,{re:true});if(e.t==='speak'||e.t==='type')copy.t='choose';delete copy.opts;delete copy.tiles;
+    const copy=Object.assign({},e,{re:true});if(e.snd&&e.t==='speak'){const S0=SOUNDS.find(x=>x.id===e.snd);const pp=S0.pairs.find(q=>q.includes(e.it[0]));if(pp&&canHear()){copy.t='pair';copy.pp=pp}else copy.t='tip',copy.s=S0}else if(e.t==='speak'||e.t==='type')copy.t='choose';delete copy.opts;delete copy.tiles;
     if(!copy.pool)copy.pool=L.items;
     L.ex.push(copy);
-    foot('bad','<h3><span class="fbm wob">'+mascot('sad',52)+'</span>Pareizā atbilde:</h3><p><b>'+esc(it[0])+'</b> <button class="fspk" data-say="'+esc(it[0])+'" aria-label="Klausīties">'+I.spk.replace('<svg','<svg width="22" height="22"')+'</button><br>'+esc(it[1])+' · <span style="color:var(--red)">'+esc(it[2])+'</span></p>'+(e.t==='speak'&&L.heard?'<p style="font-size:16px">Es dzirdēju: „'+esc(L.heard.trim())+'”</p>':''));
+    foot('bad','<h3><span class="fbm wob">'+mascot('sad',52)+'</span>Pareizā atbilde:</h3><p><b>'+esc(it[0])+'</b> <button class="fspk" data-say="'+esc(it[0])+'" aria-label="Klausīties">'+I.spk.replace('<svg','<svg width="22" height="22"')+'</button><br>'+esc(it[1])+' · <span style="color:var(--red)">'+pr(it[2])+'</span></p>'+(e.snd?'<p style="font-size:16px;margin-top:4px"><b>Padoms:</b> '+esc(SOUNDS.find(x=>x.id===e.snd).no)+'</p>':'')+(e.t==='speak'&&L.heard?'<p style="font-size:16px">Es dzirdēju: „'+esc(L.heard.trim())+'”</p>':''));
     setCta('Saprotu',true,'badb');
   }
   L.phase='fb';save();head(r.ok);
@@ -720,7 +941,7 @@ function next(){
 }
 function onCta(){
   const e=L.ex[L.i];
-  if(L.phase==='fb'||e.t==='intro'||e.t==='match')return next();
+  if(L.phase==='fb'||e.t==='intro'||e.t==='match'||e.t==='tip')return next();
   if(L.cur)check();
 }
 function finish(){
@@ -732,6 +953,7 @@ function finish(){
   st.xp+=xp;st.days[today()]=before+xp;
   const grew=bumpStreak();const amb=L.bad===0?10:5;st.amber+=amb;
   if(L.key)st.done[L.key]=(st.done[L.key]||0)+1;
+  if(L.snd){st.snd=st.snd||{};st.snd[L.snd]=1}
   {const q=qToday();q.les++;q.cmb=Math.max(q.cmb,L.maxCombo)}
   let heartMsg='';if(L.review&&st.hearts<5){st.hearts++;heartMsg='<p style="margin-top:12px;color:var(--bad)">'+I.heart+' Tu atguvi vienu sirsniņu!</p>'}
   const goalHit=before<st.goal&&st.days[today()]>=st.goal;
@@ -749,7 +971,70 @@ function finish(){
   SND.win();party();
   const cv=document.querySelector('[data-count]');if(cv){const to=+cv.dataset.count,t0=performance.now();(function up(t){const k=Math.min(1,(t-t0)/900);cv.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(up)})(t0)}
 }
-function endLesson(){L=null;$('#lesson').hidden=true;document.body.classList.remove('inlesson');go('path')}
+let DG=null;
+function startDialog(ui,mode){
+  const d=DLG.find(x=>x.u===ui);if(!d)return;
+  closeModal();
+  DG={d,ui,mode:mode||'read',i:0,ok:0,bad:0,t0:Date.now(),heard:'',end:false};
+  $('#lesson').hidden=false;document.body.classList.add('inlesson');
+  $('#lhead').innerHTML='<button class="x" data-act="quit" aria-label="Iziet">×</button><div class="pbar"><i style="width:0%"></i></div><span class="lh" style="color:var(--blue);font-size:16px">'+(DG.mode==='speak'?'Runā pats':DG.mode==='listen'?'Pēc dzirdes':'Saruna')+'</span>';
+  $('#lbody').classList.remove('locked');
+  $('#lbody').innerHTML='<p class="ins" style="margin-bottom:6px">'+esc(d.t)+'</p><p class="sub" style="margin:0 0 14px">'+(DG.mode==='speak'?'Klausies un atbildi skaļi angliski. Tu redzēsi tikai, ko pateikt latviski.':DG.mode==='listen'?'Klausies un atbildi. Teksts ir paslēpts — spied „Rādīt”, ja vajag.':'Izlasi, ko saka '+esc(d.npc)+', un izvēlies savu atbildi.')+'</p><div class="chatl" id="chatl"></div>';
+  foot();$('#cta').hidden=true;
+  dlgStep();
+}
+function dlgBubble(who,en,lv){
+  const d=DG.d,el=document.createElement('div');el.className='dm '+(who==='n'?'npc':'me');
+  const hide=who==='n'&&DG.mode!=='read';
+  el.innerHTML=(who==='n'?'<span class="npcav" style="background:'+d.c+'">'+esc(d.npc[0])+'</span>':'')+'<div class="db"><span class="'+(hide?'dhide':'')+'">'+esc(en)+'</span><small class="'+(hide?'dhide':'')+'">'+esc(lv)+'</small>'+(who==='n'?'<div class="dact"><button data-say="'+esc(en)+'">'+I.spk+'Vēlreiz</button><button data-slow="'+esc(en)+'">'+I.turtle+'Lēnāk</button>'+(hide?'<button data-act="dshow">Rādīt</button>':'')+'</div>':'')+'</div>';
+  $('#chatl').appendChild(el);el.scrollIntoView({block:'end',behavior:'smooth'});
+}
+function dlgProgress(){if(!DG)return;const b=$('#lhead .pbar i');if(b)b.style.width=Math.round(100*DG.i/DG.d.l.length)+'%'}
+function dlgStep(){
+  if(!DG||DG.end)return;
+  const L2=DG.d.l;dlgProgress();
+  if(DG.i>=L2.length)return dlgFinish();
+  const ln=L2[DG.i];
+  if(ln[0]==='n'){dlgBubble('n',ln[1],ln[2]);say(ln[1]);DG.i++;setTimeout(dlgStep,DG.mode==='listen'?300:150);return}
+  const opts=shuf([{en:ln[1][0],lv:ln[1][1],ok:1}].concat(ln[2].map(w=>({en:w[0],lv:w[1],ok:0}))));DG.opts=opts;
+  if(DG.mode==='speak'&&D&&!DG.showOpts){
+    $('#lfoot').className='lfoot';DG.target=ln[1][0];DG.heard='';
+    $('#fbk').innerHTML='<div class="dask">Pasaki angliski: <b style="color:var(--ink)">'+esc(ln[1][1])+'</b></div><div class="dspeak"><button class="b3 blue mic" id="dsay" aria-label="Runāt">'+I.mic+'</button><div class="gt"><div class="heard" id="dheard" style="text-align:left">Nospied mikrofonu un runā</div><button class="skip" data-act="dopts" style="margin:4px 0 0">Rādīt variantus</button></div></div>';
+    return;
+  }
+  DG.showOpts=false;
+  $('#lfoot').className='lfoot';
+  $('#fbk').innerHTML='<div class="dask">Tava atbilde:</div><div class="dopts">'+opts.map((o,k)=>'<button class="b3 dopt" data-dopt="'+k+'">'+esc(o.en)+(DG.mode!=='read'?'':'<small>'+esc(o.lv)+'</small>')+'</button>').join('')+'</div>';
+}
+function dlgPick(k,btn){
+  const o=DG.opts[k];
+  if(!o.ok){DG.bad++;SND.bad();btn.classList.add('wrong');btn.disabled=true;return}
+  DG.ok++;SND.ok(DG.ok);dlgBubble('m',o.en,o.lv);say(o.en);
+  if(st.srs)ALL.forEach(it=>{if(o.en.toLowerCase().includes(it[0].toLowerCase())&&st.srs[it[0]])srsSet(it[0],true)});
+  DG.i++;DG.target=o.en;
+  if(D){
+    $('#lfoot').className='lfoot ok';
+    $('#fbk').innerHTML='<div class="dspeak"><button class="b3 blue mic" id="dmic" aria-label="Runāt">'+I.mic+'</button><div class="gt"><b>Tagad pasaki to skaļi!</b><div class="heard" id="dheard" style="text-align:left">„'+esc(o.en)+'”</div></div></div><button class="b3 okb cta" data-act="dnext" style="width:100%;margin-top:10px">Turpināt</button>';
+  }else{dlgStep()}
+}
+function dlgFinish(){
+  DG.end=true;dlgProgress();
+  const listen=DG.mode!=='read';const lvd=DG.mode==='speak'?3:listen?2:1;let xp=[0,15,20,25][lvd];if(st.dbl>Date.now())xp*=2;
+  st.xp+=xp;st.days[today()]=(st.days[today()]||0)+xp;const grew=bumpStreak();st.amber+=10;
+  st.dlg[DG.ui]=Math.max(st.dlg[DG.ui]||0,lvd);
+  {const q=qToday();q.les++}
+  const na=checkAch();save();lbPush();
+  const secs=Math.round((Date.now()-DG.t0)/1000);
+  $('#lbody').innerHTML='<div class="done">'+mascot('happy',140)+'<h2>Saruna izdevās!</h2><div class="trio">'+
+   '<div class="tc" style="--c:var(--amber)"><div class="h">Kopā XP</div><div class="v">'+xp+'</div></div>'+
+   '<div class="tc" style="--c:var(--ok)"><div class="h">Atbildes</div><div class="v">'+DG.ok+'/'+(DG.ok+DG.bad)+'</div></div>'+
+   '<div class="tc" style="--c:var(--blue)"><div class="h">Laiks</div><div class="v">'+Math.floor(secs/60)+':'+pad(secs%60)+'</div></div></div>'+
+   '<p style="margin-top:16px">'+I.amber+' +10 dzintari'+(grew?' · <span style="color:#f0791a">'+I.flame+' sērija: '+st.streak+'</span>':'')+'</p>'+
+   (lvd===1?'<p class="sub" style="margin-top:12px">Nākamais solis: izej šo sarunu <b>pēc dzirdes</b>, bez teksta.</p>':lvd===2&&D?'<p class="sub" style="margin-top:12px">Augstākais līmenis: <b>runā pats</b>, bez variantiem!</p>':'')+
+   (na.length?'<div class="newach">'+na.map(t=>'<div class="ach"><div class="md">'+I.star.replace('<svg','<svg width="28" height="28"')+'</div><div class="gt" style="text-align:left">Jauns sasniegums<small>'+esc(t)+'</small></div></div>').join('')+'</div>':'')+'</div>';
+  foot();$('#cta').hidden=false;setCta('Turpināt',true,'gold');SND.win();party();
+}
+function endLesson(){DG=null;$('#cta').hidden=false;$('#lhead').innerHTML='';L=null;$('#lesson').hidden=true;document.body.classList.remove('inlesson');go('path')}
 function outOfHearts(){
   modal(mascot('sad',100)+'<h2>Sirsniņas beigušās</h2><p>Nākamā sirsniņa atjaunosies pēc '+heartWait()+'. Atkārto kļūdas, lai atgūtu sirsniņu, vai atjauno tās veikalā.</p><button class="b3 gold" data-buy="refill" '+(st.amber<100?'disabled':'')+'>Pilnas sirsniņas: '+I.amber+' 100</button><button class="b3 blue" data-act="practice">Atkārtot kļūdas</button><button class="b3" data-act="leave">Iziet</button>');
 }
@@ -757,12 +1042,13 @@ function heartWait(){regen();if(st.hearts>=5)return'0 min';const ms=HEART_MS-(Da
 function startLesson(ui,li){
   regen();if(st.hearts<=0){outOfHearts();return}
   const u=UNITS[ui];startSession(u.l[li].i,{key:K(ui,li),ui,pool:u.l.flatMap(l=>l.i)});
+  if(li===0&&(ui===4||ui===8)&&!st.done[K(ui,0)])toast(ui===4?'Jauns līmenis A1: vairāk runāšanas un rakstīšanas!':'Līmenis A2: tagad galvenokārt runā pats!');
 }
 function startPractice(){
-  let items=ALL.filter(it=>st.mist[it[0]]);
+  const due=srsDue();let items=shuf(due).slice(0,8);ALL.filter(it=>st.mist[it[0]]&&!items.includes(it)).forEach(it=>{if(items.length<8)items.push(it)});
   if(items.length<4)items=items.concat(shuf(ALL.filter(it=>st.seen[it[0]]&&!items.includes(it))).slice(0,6-items.length));
   if(items.length<4){toast('Vispirms pabeidz dažas nodarbības.');return}
-  startSession(shuf(items).slice(0,6),{review:true,pool:ALL.filter(it=>st.seen[it[0]])});
+  startSession(shuf(items).slice(0,8),{review:true,pool:ALL.filter(it=>st.seen[it[0]])});
 }
 
 /* ---------- teacher ---------- */
@@ -787,6 +1073,7 @@ function startMic(mode,btn){
   if(micMode){D.stop().catch(()=>{});return}
   micMode=mode;btn.classList.add('on');
   if(mode==='speak'){L.heard='';$('#heard').textContent='Klausos…'}
+  if(mode==='dspeak'||mode==='dsay'){DG.heard='';$('#dheard').textContent='Klausos…'}
   D.start().catch(err=>{micMode=null;btn.classList.remove('on');if(mode==='speak')$('#heard').textContent=err&&err.code==='not_granted'?'Mikrofons nav atļauts. Spied „Šobrīd nevaru runāt”.':'Neizdevās ieslēgt mikrofonu.'});
 }
 
@@ -855,9 +1142,21 @@ document.addEventListener('click',e=>{
   if(t.id==='micb'){startMic('speak',t);return}
   if(t.id==='qmic'){startMic('ask',t);return}
   if(t.id==='qsend'){const q=$('#q');ask(q.value);return}
-  if(t.id==='cta'){if(L&&L.phase==='end')endLesson();else if(L)onCta();return}
+  if(t.id==='cta'){if(DG&&DG.end)endLesson();else if(L&&L.phase==='end')endLesson();else if(L)onCta();return}
+  if(d.dopt!==undefined&&DG){dlgPick(+d.dopt,t);return}
+  if(t.id==='dmic'){startMic('dspeak',t);return}
+  if(t.id==='dsay'){startMic('dsay',t);return}
+  if(d.dlg!==undefined){const ui=+d.dlg,dg=DLG.find(x=>x.u===ui),u=UNITS[ui];if(!u.l.every((l,li)=>st.done[K(ui,li)])){toast('Vispirms pabeidz visas šīs nodaļas nodarbības.');return}
+    modal('<span class="npcav" style="background:'+dg.c+';margin:0 auto;width:70px;height:70px;font-size:30px">'+esc(dg.npc[0])+'</span><h2>Saruna: '+esc(dg.t)+'</h2><p>Tu runāsi ar: '+esc(dg.npc)+'. Izvēlies atbildes un saki tās skaļi.</p><button class="b3 pri" data-dstart="'+ui+'">Sākt sarunu (+15 XP)</button>'+(st.dlg[ui]?'<button class="b3 blue" data-dlisten="'+ui+'">★★ Pēc dzirdes, bez teksta (+20 XP)</button>':'')+(st.dlg[ui]>=2&&D?'<button class="b3 gold" data-dspk="'+ui+'">★★★ Runā pats, bez variantiem (+25 XP)</button>':'')+'<button class="b3" data-act="close">Vēlāk</button>');return}
+  if(d.sound){startSound(d.sound);return}
+  if(d.dstart!==undefined){startDialog(+d.dstart,'read');return}
+  if(d.dlisten!==undefined){startDialog(+d.dlisten,'listen');return}
+  if(d.dspk!==undefined){startDialog(+d.dspk,'speak');return}
   switch(d.act){
     case 'quest':{const q=qToday();if(q.cl)break;q.cl=1;st.amber+=40;save();SND.coin();party();renderTop();VIEWS.path();modal(mascot('happy',100)+'<h2>Dienas lāde atvērta!</h2><p>'+I.amber+' +40 dzintari. Lieliski pastrādāts šodien!</p><button class="b3 gold" data-act="close">Paldies!</button>');break}
+    case 'dnext':if(DG){if(micMode)D.stop().catch(()=>{});dlgStep()}break;
+    case 'dopts':if(DG){DG.showOpts=true;dlgStep()}break;
+    case 'dshow':document.querySelectorAll('#chatl .dhide').forEach(e=>e.classList.remove('dhide'));break;
     case 'close':closeModal();break;
     case 'hideinst':$('#inst').hidden=true;try{localStorage.setItem('runa-inst','1')}catch(e){}break;
     case 'quit':modal(mascot('sad',90)+'<h2>Vai tiešām iziet?</h2><p>Šīs nodarbības progress netiks saglabāts.</p><button class="b3 pri" data-act="close">Turpināt mācīties</button><button class="b3" data-act="leave" style="color:var(--bad)">Iziet</button>');break;
@@ -873,6 +1172,9 @@ document.addEventListener('click',e=>{
     case 'doReset':st=Object.assign({},DEF,{onboard:true,name:st.name,goal:st.goal});save();closeModal();go('path');break;
   }
 });
+document.addEventListener('click',e=>{const t=e.target.closest('.snd');if(!t)return;const k=t.dataset.snd;const S0=SOUNDS.find(x=>x.id===k)||SOUNDS[0];
+  if(L)return toast(SNDTIP[k]);
+  modal('<h2>'+esc(S0.t)+'</h2><p style="color:var(--ink)">'+esc(S0.d)+'</p><p style="color:var(--bad);font-weight:800">'+esc(S0.no)+'</p><button class="b3 blue" data-sound="'+S0.id+'">Trenēt šo skaņu</button><button class="b3" data-act="close">Aizvērt</button>')});
 document.addEventListener('keydown',e=>{
   if(!L||$('#lesson').hidden||!$('#modal').hidden)return;
   if(e.key==='Enter'&&!e.shiftKey&&!$('#cta').disabled){e.preventDefault();$('#cta').click();return}
@@ -912,10 +1214,14 @@ use('sample').then(x=>{S=x;if(tab==='teacher'&&!L)VIEWS.teacher()});
 use('dictation').then(x=>{
   D=x;if(!D)return;
   D.onPartial(({text})=>{if(micMode==='speak'){const h=$('#heard');if(h)h.textContent=(L.heard+' '+text).trim()}});
-  D.onFinal(({text})=>{if(micMode==='speak'&&L){L.heard+=' '+text;const h=$('#heard');if(h)h.textContent=L.heard.trim()}else if(micMode==='ask'){const q=$('#q');if(q)q.value=(q.value?q.value+' ':'')+text}});
+  D.onFinal(({text})=>{if((micMode==='dspeak'||micMode==='dsay')&&DG){DG.heard+=' '+text;const h=$('#dheard');if(h)h.textContent=DG.heard.trim()}else if(micMode==='speak'&&L){L.heard+=' '+text;const h=$('#heard');if(h)h.textContent=L.heard.trim()}else if(micMode==='ask'){const q=$('#q');if(q)q.value=(q.value?q.value+' ':'')+text}});
   D.onState(({state})=>{if(state!=='idle')return;const mode=micMode;micMode=null;
     if(mode==='speak'&&L){const b=$('#micb');if(b)b.classList.remove('on');$('#cta').disabled=!L.heard.trim();if(!L.heard.trim())$('#heard').textContent='Neko nedzirdēju. Pamēģini vēlreiz.'}
-    if(mode==='ask'){const b=$('#qmic');if(b)b.classList.remove('on')}});
+    if(mode==='ask'){const b=$('#qmic');if(b)b.classList.remove('on')}
+    if(mode==='dsay'&&DG){const b=$('#dsay');if(b)b.classList.remove('on');const r=speakScore(DG.target,DG.heard||'');
+      if(r>=0.6){st.spoke++;DG.ok++;SND.ok(DG.ok);dlgBubble('m',DG.target,DG.d.l[DG.i][1][1]);DG.i++;save();setTimeout(dlgStep,400)}
+      else{DG.bad++;const h=$('#dheard');if(h)h.innerHTML=(DG.heard.trim()?'<b style="color:var(--amberd)">Gandrīz!</b> Es dzirdēju: „'+esc(DG.heard.trim())+'”. Pamēģini vēlreiz.':'Neko nedzirdēju. Pamēģini vēlreiz.')}}
+    if(mode==='dspeak'&&DG){const b=$('#dmic');if(b)b.classList.remove('on');const h=$('#dheard');const r=speakScore(DG.target,DG.heard||'');if(h)h.innerHTML=(r>=0.6?'<b style="color:var(--ok)">Lieliski izrunāts!</b> ':DG.heard.trim()?'<b style="color:var(--amberd)">Gandrīz!</b> ':'Neko nedzirdēju. ')+(DG.heard.trim()?'Es dzirdēju: „'+esc(DG.heard.trim())+'”':'Pamēģini vēlreiz.');if(r>=0.6){st.spoke++;SND.ok(3);checkAch();save()}}});
   if(tab==='teacher'&&!L)VIEWS.teacher();
 });
 }
