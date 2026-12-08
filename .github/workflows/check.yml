@@ -1,0 +1,39 @@
+name: Pārbaude pirms publicēšanas
+
+# Izmaiņas tiek iesūtītas zarā "dev". Šeit tās tiek pārbaudītas.
+# Tikai ja VISI punkti izpildīti, tās tiek pārnestas uz "main",
+# un Netlify publicē tās lietotājiem. Ja kaut kas salūzt, "main" netiek aiztikts.
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  check-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Uzstāda pārlūku testiem
+        run: |
+          pip install playwright==1.48.0
+          python -m playwright install --with-deps chromium
+      - name: Pārbaude (16 punkti)
+        run: python dev/check.py
+      - name: Publicē (dev → main)
+        run: git push origin HEAD:main
