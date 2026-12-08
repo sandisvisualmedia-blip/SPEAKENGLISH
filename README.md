@@ -1,5 +1,9 @@
 # Runā angliski
 
+[![Netlify Status](https://api.netlify.com/api/v1/badges/3ec43037-acef-4f9f-8377-b628011e693f/deploy-status)](https://app.netlify.com/projects/runaangliski/deploys)
+
+Lietotne: https://runaangliski.netlify.app
+
 Spēles veida angļu valodas lietotne latviešiem (PWA). Darbojas iPhone/Android pārlūkā un pievienojama sākuma ekrānam.
 
 - `index.html`, `manifest.json`, `sw.js`, `icon-*.png` — publicētā lietotne (Netlify publicē repozitorija sakni).
